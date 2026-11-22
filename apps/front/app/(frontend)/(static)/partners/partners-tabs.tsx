@@ -1,14 +1,14 @@
 import Link from 'next/link'
 
-export const PARTNER_SCOPES = ['regional', 'national'] as const
+export const PARTNER_SCOPES = ['national', 'regional'] as const
 export type PartnerScope = (typeof PARTNER_SCOPES)[number]
 
 export const isPartnerScope = (v: unknown): v is PartnerScope =>
   typeof v === 'string' && (PARTNER_SCOPES as readonly string[]).includes(v)
 
 const LABELS: Record<PartnerScope, string> = {
-  regional: 'Régionaux',
-  national: 'Nationaux',
+  regional: 'Tournois Régionaux',
+  national: 'Tournoi National',
 }
 
 export default function PartnersTabs({ current }: { current: PartnerScope }) {

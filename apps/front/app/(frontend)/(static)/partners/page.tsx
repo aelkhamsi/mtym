@@ -31,7 +31,7 @@ type Props = {
 
 export default async function PartnersPage({ searchParams }: Props) {
   const { type } = await searchParams
-  if (!isPartnerScope(type)) redirect('/partners?type=regional')
+  if (!isPartnerScope(type)) redirect('/partners?type=national')
   const scope = type
 
   const payload = await getPayload({ config })
