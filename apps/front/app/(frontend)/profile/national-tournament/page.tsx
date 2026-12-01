@@ -42,7 +42,7 @@ export default function NationalTournamentPage() {
   return (
     <div className="space-y-6">
       <div>
-        <div className="text-lg font-medium">Formulaire Participant</div>
+        <div className="text-lg font-medium">Tournoi national</div>
         <p className="text-sm text-muted-foreground">
           C&apos;est ici que vous trouverez le formulaire participant à compléter.
         </p>

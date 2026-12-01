@@ -84,6 +84,17 @@ export function UserNav({
               Tournoi Régional
             </DropdownMenuItem>
           }
+
+          <DropdownMenuSeparator />
+
+          {['APPROVED', 'FINALIST'].includes(user?.team?.status) && 
+            <DropdownMenuItem
+              onClick={() => router.push('/profile/national-tournament')}
+              className="hover:cursor-pointer"
+            >
+              Tournoi National
+            </DropdownMenuItem>
+          }
         </DropdownMenuGroup>
         
         <DropdownMenuSeparator />
