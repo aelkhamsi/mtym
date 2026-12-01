@@ -47,8 +47,6 @@ export const ParticipantDetailsForm = ({
     onSave(form)
   }
   const onClickSubmit = async () => {
-    /* Earlier steps are validated when leaving them; the certification
-     * checkbox on this last step must be checked before submitting. */
     const isCertified = await form.trigger('termsAgreement')
     if (isCertified) onSubmit(form)
   }

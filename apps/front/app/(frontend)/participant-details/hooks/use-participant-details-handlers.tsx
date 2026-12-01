@@ -21,6 +21,14 @@ export const useParticipantDetailsHandlers = (
     updateParticipantDetailsFiles,
   } = useFileUpload()
 
+  const uploadNewFiles = async (formData: any, participantDetailsId?: number) => {
+    const files = getFiles(formData)
+    if (!files.some(({ file }) => file)) return
+
+    await uploadFiles(files, user)
+    await updateParticipantDetailsFiles({ ...formData, id: participantDetailsId ?? formData?.id }, files, user)
+  }
+
   const onSubmit = async (form: UseFormReturn) => {
     const formData = form.watch()
     setIsFormLoading(true);
@@ -35,9 +43,7 @@ export const useParticipantDetailsHandlers = (
       }
 
       // Upload files
-      const files = getFiles(formData)
-      await uploadFiles(files, user)
-      await updateParticipantDetailsFiles(formData, files, user)
+      await uploadNewFiles(formData, participantDetailsResponse?.id)
 
       toast({
         title: 'Participant details created with success',
@@ -73,6 +79,9 @@ export const useParticipantDetailsHandlers = (
       if (participantDetailsResponse?.statusCode !== 200) {
         throw new Error(participantDetailsResponse?.message ?? 'Post of participant details failed')
       }
+
+      // Upload files
+      await uploadNewFiles(participantDetails, participantDetailsResponse?.id)
 
       toast({
         title: 'Participant Details saved successfully',
