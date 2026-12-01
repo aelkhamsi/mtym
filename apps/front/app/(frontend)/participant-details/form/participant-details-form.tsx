@@ -26,7 +26,8 @@ export const ParticipantDetailsForm = ({
   const [currentStep, setCurrentStep] = useState(0)
   const delta = currentStep - previousStep
   const participantDetails = {
-    ...(user?.participantDetails ? parseFormData(user?.participantDetails) : participantDetailsDefautValues)
+    ...participantDetailsDefautValues,
+    ...(user?.participantDetails ? parseFormData(user?.participantDetails) : {}),
   }
   const form = useForm<z.infer<typeof participantDetailsSchema>>({
     resolver: zodResolver(participantDetailsSchema),
@@ -44,6 +45,12 @@ export const ParticipantDetailsForm = ({
   } = useParticipantDetailsHandlers(user)
   const onClickSave = () => {
     onSave(form)
+  }
+  const onClickSubmit = async () => {
+    /* Earlier steps are validated when leaving them; the certification
+     * checkbox on this last step must be checked before submitting. */
+    const isCertified = await form.trigger('termsAgreement')
+    if (isCertified) onSubmit(form)
   }
 
   return (
@@ -89,11 +96,11 @@ export const ParticipantDetailsForm = ({
           {/* Submit Button */}
           {currentStep === 4 && (
             <div className='mt-20 text-center'> 
-              <Button type="submit" onClick={() => onSubmit(form)}>
+              <Button type="submit" onClick={onClickSubmit} disabled={isFormLoading}>
                 {isFormLoading ? (
                   <LoadingDots color="#808080" />
                 ) : (
-                  <div>Soumettre ma candidature</div>
+                  <div>Soumettre le formulaire</div>
                 )}
               </Button>
             </div>

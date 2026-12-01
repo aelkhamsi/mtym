@@ -1,17 +1,54 @@
-import { FormDescription, Separator } from '@mdm/ui'
+import { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { UseFormReturn } from 'react-hook-form'
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
-  FormMessage
+  FormMessage,
+  Separator,
 } from "@mdm/ui"
 import { initFileInput } from '@/app/(frontend)/application/form/steps/upload-step'
 import { FileInput } from '../components/file-input'
 import { RequiredAsterisk } from '@/app/components/forms/required-asterisk'
-import Link from 'next/link'
+import { participantFormDocuments } from '../documents'
+
+const DocumentLink = ({ href, children = 'lien' }: { href: string, children?: ReactNode }) => (
+  <a className='text-blue-500 font-medium underline' target='_blank' rel='noopener noreferrer' href={href}>{children}</a>
+)
+
+const FileField = ({
+  form,
+  name,
+  label,
+  description,
+}:{
+  form: UseFormReturn,
+  name: string,
+  label: ReactNode,
+  description: ReactNode,
+}) => (
+  <FormField
+    control={form.control}
+    name={name}
+    render={({ field }) => {
+      initFileInput(field, name)
+
+      return (
+        <FormItem>
+          <FormLabel>{label} <RequiredAsterisk /></FormLabel>
+          <FormDescription>{description}</FormDescription>
+          <FormControl>
+            <FileInput form={form} id={name} />
+          </FormControl>
+          <FormMessage />
+        </FormItem>
+      )
+    }}
+  />
+)
 
 export const UploadStep = ({
   form,
@@ -27,57 +64,70 @@ export const UploadStep = ({
       animate={{ x: 0, opacity: 1 }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
     >
+      {/* Identity */}
       <h2 className='text-base font-semibold leading-7 text-[#0284C7]'>
-        Uploads
+        Photo et pièce d&apos;identité
       </h2>
+      <Separator className='mt-2 bg-[#0284C7]'/>
 
-      <p className='mt-1 text-sm leading-6 text-gray-600'>
-        Uploader les documents relatifs à votre participation
-        <Separator className='mt-4 bg-[#0284C7]'/>
-      </p>
-
-      <div className='mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 justify-between'>
-        {/* REGULATIONS */}
-        <FormField
-          control={form.control}
+      <div className='mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 justify-between'>
+        <FileField
+          form={form}
           name="filePhoto"
-          render={({ field }) => {
-            initFileInput(field, "filePhoto")
-
-            return (
-              <FormItem>
-                <FormLabel>Photo d&apos;identité <RequiredAsterisk /></FormLabel>
-                <FormDescription>La photo d&apos;identité sera utilisé pour créer un trombinoscope et pour vérifier l&apos;identité à l&apos;entrée.</FormDescription>
-                <FormControl>
-                  <FileInput form={form} id="filePhoto" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )
-          }}
+          label="Photo d'identité"
+          description={
+            <>
+              <p>Merci de nous envoyer une photo récente en respectant ces consignes :</p>
+              <ul className='list-disc pl-5 my-1 space-y-1'>
+                <li><span className='font-semibold'>Cadrage :</span> visage de face, en « tête et épaules » (visage entier et haut de la poitrine visibles), en format portrait</li>
+                <li><span className='font-semibold'>À éviter :</span> lunettes de soleil, casquette, filtres et retouches</li>
+                <li><span className='font-semibold'>Photo originale uniquement :</span> merci de ne pas photographier une photo existante ou votre pièce d&apos;identité.</li>
+              </ul>
+              <p>Exemples : voir les photos du comité d&apos;organisation sur <DocumentLink href={participantFormDocuments.organizingTeam}>mtym.mathmaroc.org/organizing-team</DocumentLink></p>
+            </>
+          }
         />
 
-        {/* GRADES */}
-        <FormField
-          control={form.control}
-          name="fileParentalAuthorization"
-          render={({ field }) => {
-            initFileInput(field, "fileParentalAuthorization")
+        <FileField
+          form={form}
+          name="fileIdentityDocument"
+          label="Pièce d'identité ou certificat de scolarité"
+          description="Merci de joindre une pièce d'identité ou un certificat de scolarité de l'année 2026-2027 (avec photo)."
+        />
+      </div>
 
-            return (
-              <FormItem>
-                <FormLabel>Autorisation parentale <Link className='text-blue-500' target='_blank' href='https://drive.google.com/file/d/1rKCIRwKzB55FU3F6KKin5X9TWKo75ZZT/view?usp=drive_link'>(cliquez sur ce lien)</Link> <RequiredAsterisk /></FormLabel>
-                <FormDescription>
-                  Il faut télécharger l&apos;autorisation, la remplir puis la faire <span className='font-semibold'>légaliser obligatoirement</span>.<br/>
-                  Vous ne serez pas autorisé à entrer à l&apos;université AUI si vous ne légalisez pas l&apos;autorisation parentale.
-                </FormDescription>
-                <FormControl>
-                  <FileInput form={form} id="fileParentalAuthorization" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )
-          }}
+      {/* Documents to sign */}
+      <h2 className='mt-10 text-base font-semibold leading-7 text-[#0284C7]'>
+        Documents à signer
+      </h2>
+      <Separator className='mt-2 bg-[#0284C7]'/>
+
+      <p className='mt-4 text-sm text-gray-600'>
+        <span className='font-semibold'>Attention :</span> les deux documents doivent être déposés sur le site <span className='font-semibold'>et</span> apportés avec vous le jour J.
+      </p>
+
+      <div className='mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 justify-between'>
+        <FileField
+          form={form}
+          name="fileCodeOfConduct"
+          label="Règlement et Code de conduite"
+          description={
+            <>
+              Lisez le règlement (<DocumentLink href={participantFormDocuments.reglement} />), puis signez uniquement le « Code de conduite » (<DocumentLink href={participantFormDocuments.codeOfConduct} />). Aucune légalisation n&apos;est nécessaire.
+            </>
+          }
+        />
+
+        <FileField
+          form={form}
+          name="fileParentalAuthorization"
+          label="Autorisation parentale"
+          description={
+            <>
+              Téléchargez l&apos;autorisation parentale (<DocumentLink href={participantFormDocuments.parentalAuthorization} />), remplissez-la, puis faites-la <span className='font-semibold'>légaliser obligatoirement</span>.
+              L&apos;accès à l&apos;Université AUI sera refusé sans autorisation parentale légalisée.
+            </>
+          }
         />
       </div>
     </motion.div>

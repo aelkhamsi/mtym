@@ -112,8 +112,7 @@ export class ExcelService {
     // rows
     const rows = [];
     const result = await this.participantDetailsService.findAll();
-    const users = (await this.usersService.findAll()).map(user => ({id: user?.id, firstName: user?.firstName, lastName: user?.lastName}));
-    const participantDetails = participantDetailsRowFactory(result, users, this.configService);
+    const participantDetails = participantDetailsRowFactory(result, this.configService);
     participantDetails.forEach((details: any) => {
       rows.push(Object.values(details));
     });

@@ -46,7 +46,7 @@ export const useParticipantDetailsHandlers = (
 
       await putParticipantDetails(participantDetailsResponse?.id, {status: 'COMPLETE'})
 
-      router.push('/profile/participant-details')
+      router.push('/profile/national-tournament')
       setTimeout(() => {
         window.location.reload();
       }, 1000)
@@ -79,7 +79,7 @@ export const useParticipantDetailsHandlers = (
         description: 'You can access your current details in your profile page',
       });
       
-      router.push('/profile/participant-details')
+      router.push('/profile/national-tournament')
       setTimeout(() => {
         window.location.reload();
       }, 1000)

@@ -3,6 +3,23 @@ import { steps } from "../steps"
 import { Button } from "@mdm/ui"
 import { UseFormReturn } from "react-hook-form"
 
+const TEXT_INPUT_SELECTOR = 'input:not([type="hidden"]):not([type="file"]):not([aria-hidden="true"]):not([tabindex="-1"]), textarea, select'
+const BUTTON_SELECTOR = 'button:not([tabindex="-1"])'
+
+
+const scrollToFirstError = () => {
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    const message = document.querySelector<HTMLElement>('[id$="-form-item-message"]')
+    const field = message?.parentElement
+    if (!field) return
+
+    field.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    const input = field.querySelector<HTMLElement>(TEXT_INPUT_SELECTOR)
+      ?? field.querySelector<HTMLElement>(BUTTON_SELECTOR)
+    input?.focus({ preventScroll: true })
+  }))
+}
+
 export const FormNavigation = ({
   variant = "arrows",
   form,
@@ -19,8 +36,11 @@ export const FormNavigation = ({
   const next = async () => {
     const formState = form.watch()
     const fields = steps[currentStep]?.getValidationFields(formState)
-    const output = await form.trigger(fields, { shouldFocus: true })
-    if (!output) return
+    const output = await form.trigger(fields)
+    if (!output) {
+      scrollToFirstError()
+      return
+    }
 
     if (currentStep < steps.length - 1) {
       setPreviousStep(currentStep)

@@ -1,41 +1,43 @@
-import { z } from 'zod'
 import { computeSHA256, generateFileName, getUploadFolderName } from '@/app/utils/file.utils'
 import { User } from '@mdm/types';
 import { getSignedURL, uploadFile } from '@/app/api/MediaApi';
-import { excludeFileFields, stringifyFormData } from '../serialization';
+import { excludeFileFields, fileFields, stringifyFormData } from '../serialization';
 import { postParticipantDetails, putParticipantDetails } from '@/app/api/ParticipantDetailsApi';
-import { participantDetailsSchema } from '@/app/schemas/participant-details.schema';
+
+type FileToUpload = {
+  field: string,
+  file: File | undefined,
+}
 
 export const useFileUpload = () => {
-  const getFiles = (
-    formData: z.infer<typeof participantDetailsSchema>
-  ) => {
-    const { filePhoto, fileParentalAuthorization } = formData;
-    const uploadFileNames = ['photo', 'parentalAuthorization']
-      .map(name => `${name}_${generateFileName()}`)
-    const files = [filePhoto, fileParentalAuthorization]
-      .map((files, index) => {
-        if (files && files.length) {
-          return new File(
-            [files[0]], 
-            uploadFileNames[index] + '.' + files[0]?.name.split('.').pop(),
-            { type: files[0]?.type },
-          )
-        }
-        
-        return undefined
-      })
-    
-    return files
-  }
+  const getUploadFolder = (user: User|undefined) =>
+    `participant-details/${getUploadFolderName(user?.firstName, user?.lastName)}`
+
+  /* Renames every newly selected file to `${prefix}_${random}.${ext}`;
+   * fields left untouched yield `file: undefined`. */
+  const getFiles = (formData: any): FileToUpload[] =>
+    fileFields.map(({ field, prefix }) => {
+      const files = formData?.[field]
+      if (!files?.length) return { field, file: undefined }
+
+      const extension = files[0]?.name.split('.').pop()
+      return {
+        field,
+        file: new File(
+          [files[0]],
+          `${prefix}_${generateFileName()}.${extension}`,
+          { type: files[0]?.type },
+        ),
+      }
+    })
 
   const uploadFiles = async (
-    files: (File|undefined)[], 
+    files: FileToUpload[],
     user: User|undefined
   ) => {
-    const uploadFolderName = `participant-details/${getUploadFolderName(user?.firstName, user?.lastName)}`;
+    const uploadFolderName = getUploadFolder(user);
 
-    for (const file of files) {
+    for (const { file } of files) {
       if (file) {
         const checksum = await computeSHA256(file);
         const signedURLResponse = await getSignedURL(`${uploadFolderName}/${file.name}`, file.type, file.size, checksum) as any;
@@ -45,15 +47,17 @@ export const useFileUpload = () => {
   }
 
   const updateParticipantDetailsFiles = async (
-    formData: z.infer<typeof participantDetailsSchema>, 
-    files: (File|undefined)[], 
+    formData: any,
+    files: FileToUpload[],
     user: User|undefined
   ) => {
-    const uploadFolderName = `participant-details/${getUploadFolderName(user?.firstName, user?.lastName)}`;
-    const fileUrls = {
-      filePhotoUrl: files[0] ? `${uploadFolderName}/${files[0].name}` : (formData?.filePhotoUrl ?? null),
-      fileParentalAuthorizationUrl: files[1] ? `${uploadFolderName}/${files[1].name}` : (formData?.fileParentalAuthorizationUrl ?? null),
-    }
+    const uploadFolderName = getUploadFolder(user);
+    const fileUrls = Object.fromEntries(
+      files.map(({ field, file }) => [
+        `${field}Url`,
+        file ? `${uploadFolderName}/${file.name}` : (formData?.[`${field}Url`] || null),
+      ])
+    )
 
     const result = await putParticipantDetails(formData?.id, fileUrls) as any
 

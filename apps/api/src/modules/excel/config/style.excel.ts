@@ -96,6 +96,7 @@ export const styleApplicationsSheet = (sheet) => {
 };
 
 export const styleParticipantDetailsSheet = (sheet) => {
+  /* Column ranges follow the groups in participantDetailsColumns */
   // id style
   for (let i = 1; i <= 2; i++) {
     sheet.getColumn(i).fill = {
@@ -106,8 +107,8 @@ export const styleParticipantDetailsSheet = (sheet) => {
     };
   }
 
-  // personal informations style
-  for (let i = 3; i <= 7; i++) {
+  // name style
+  for (let i = 3; i <= 4; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -116,8 +117,8 @@ export const styleParticipantDetailsSheet = (sheet) => {
     };
   }
 
-  // education style
-  for (let i = 8; i <= 17; i++) {
+  // medical information style
+  for (let i = 5; i <= 19; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -126,8 +127,8 @@ export const styleParticipantDetailsSheet = (sheet) => {
     };
   }
 
-  // motivations style
-  for (let i = 18; i <= 20; i++) {
+  // logistics style
+  for (let i = 20; i <= 23; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -136,8 +137,18 @@ export const styleParticipantDetailsSheet = (sheet) => {
     };
   }
 
+  // activities style
+  for (let i = 24; i <= 26; i++) {
+    sheet.getColumn(i).fill = {
+      type: 'pattern',
+      pattern: 'solid',
+      bgColor: { argb: 'fcccac' },
+      fgColor: { argb: 'fcccac' },
+    };
+  }
+
   // files style
-  for (let i = 21; i <= 23; i++) {
+  for (let i = 27; i <= 30; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -147,22 +158,12 @@ export const styleParticipantDetailsSheet = (sheet) => {
   }
 
   // status style
-  for (let i = 24; i <= 26; i++) {
+  for (let i = 31; i <= 31; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
       bgColor: { argb: 'ffe380' },
       fgColor: { argb: 'ffe380' },
-    };
-  }
-
-  // team style
-  for (let i = 27; i <= 34; i++) {
-    sheet.getColumn(i).fill = {
-      type: 'pattern',
-      pattern: 'solid',
-      bgColor: { argb: 'fcccac' },
-      fgColor: { argb: 'fcccac' },
     };
   }
 

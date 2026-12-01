@@ -1,4 +1,4 @@
-import { educationLevelLabelMap, educationFieldLabelMap, regionLabelMap, cityLabelMap, guardianLabelMap, yesNoLabelMap, previousParticipationLabelMap } from '@mdm/shared';
+import { educationLevelLabelMap, educationFieldLabelMap, regionLabelMap, cityLabelMap, guardianLabelMap, yesNoLabelMap, previousParticipationLabelMap, departureShuttleLabelMap } from '@mdm/shared';
 
 export const applicationsRowFactory = (
   applications: any[],
@@ -97,58 +97,52 @@ export const applicationsRowFactory = (
   });
 };
 
-export const participantDetailsRowFactory = (participantDetails: any[], users: any[], configService) => {
+export const participantDetailsRowFactory = (participantDetails: any[], configService) => {
   const endpoint = configService.get('s3.endpoint');
   const bucketName = configService.get('s3.name');
-
-  return participantDetails.map((details: any) => {
-    const firstRoommate = users.find(user => user.id === +details?.firstRoommateId)
-    const secondRoommate = users.find(user => user.id === +details?.secondRoommateId)
-
-    return {
-      id: details?.id,
-      userId: details?.user?.id,
-      firstName: details?.user?.firstName,
-      lastName: details?.user?.lastName,
-
-      gender: details?.gender,
-      guardianFullName: details?.guardianFullName,
-      guardianPhoneNumber: details?.guardianPhoneNumber,
-
-      foodAllergy: details?.foodAllergy,
-      nonFoodAllergy: details?.nonFoodAllergy,
-      allergyPrecaution: details?.allergyPrecaution,
-
-      illnessOrDisability: details?.illnessOrDisability,
-      isOnMedication: details?.isOnMedication,
-      medication: details?.medication,
-      needAssistance: details?.needAssistance,
-      specialAccommodations: details?.specialAccommodations,
-      hasBeenHospitalized: details?.hasBeenHospitalized,
-      hospitalizationReasons: details?.hospitalizationReasons,
-
-      haveRoommatePreference: details?.haveRoommatePreference,
-      firstRoommate: firstRoommate ? `${firstRoommate?.firstName} ${firstRoommate?.lastName}` : '',
-      secondRoommate: secondRoommate ? `${secondRoommate?.firstName} ${secondRoommate?.lastName}` : '',
-
-      needDepartureShuttle: details?.needDepartureShuttle,
-      needArrivalShuttle: details?.needArrivalShuttle,
-      cityOfResidence: cityLabelMap[details?.cityOfResidence],
-
-      haveTalent: details?.haveTalent,
-      talentDescription: details?.talentDescription,
-      workshops: details?.workshops,
-
-      filePhoto: {
-        text: details?.filePhotoUrl ? 'link' : ' ',
-        hyperlink: details?.filePhotoUrl ? `${endpoint}/${bucketName}/${details.filePhotoUrl}` : '',
-      },
-      fileParentalAuthorization: {
-        text: details?.fileParentalAuthorizationUrl ? 'link' : ' ',
-        hyperlink: details?.fileParentalAuthorizationUrl ? `${endpoint}/${bucketName}/${details.fileParentalAuthorizationUrl}` : '',
-      },
-
-      status: details?.status,
-    }
+  const fileLink = (key?: string) => ({
+    text: key ? 'link' : ' ',
+    hyperlink: key ? `${endpoint}/${bucketName}/${key}` : '',
   });
+
+  /* Rows are written positionally (Object.values), so the key order below
+   * must match participantDetailsColumns. */
+  return participantDetails.map((details: any) => ({
+    id: details?.id,
+    userId: details?.user?.id,
+    firstName: details?.user?.firstName,
+    lastName: details?.user?.lastName,
+
+    gender: details?.gender,
+    guardianFullName: details?.guardianFullName,
+    guardianPhoneNumber: details?.guardianPhoneNumber,
+    secondContactFullName: details?.secondContactFullName,
+    secondContactPhoneNumber: details?.secondContactPhoneNumber,
+    foodAllergy: details?.foodAllergy,
+    nonFoodAllergy: details?.nonFoodAllergy,
+    isOnMedication: details?.isOnMedication,
+    medication: details?.medication,
+    filePrescription: fileLink(details?.filePrescriptionUrl),
+    hasIllnessOrDisability: details?.hasIllnessOrDisability,
+    illnessOrDisabilityDetails: details?.illnessOrDisabilityDetails,
+    hasBeenHospitalized: details?.hasBeenHospitalized,
+    specialAccommodations: details?.specialAccommodations,
+    specialAccommodationsDetails: details?.specialAccommodationsDetails,
+
+    needDepartureShuttle: departureShuttleLabelMap[details?.needDepartureShuttle] ?? details?.needDepartureShuttle,
+    estimatedArrivalTime: details?.estimatedArrivalTime,
+    needArrivalShuttle: details?.needArrivalShuttle,
+    roommatePreference: details?.roommatePreference,
+
+    haveTalent: details?.haveTalent,
+    talentDescription: details?.talentDescription,
+    workshops: details?.workshops,
+
+    filePhoto: fileLink(details?.filePhotoUrl),
+    fileIdentityDocument: fileLink(details?.fileIdentityDocumentUrl),
+    fileCodeOfConduct: fileLink(details?.fileCodeOfConductUrl),
+    fileParentalAuthorization: fileLink(details?.fileParentalAuthorizationUrl),
+
+    status: details?.status,
+  }));
 };

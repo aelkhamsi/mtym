@@ -1,87 +1,124 @@
 import { isValidPhoneNumber } from "react-phone-number-input";
 import { ZodSchema, z } from "zod";
+import { workshopOptions } from "@mdm/shared";
 
 const MAX_UPLOAD_SIZE = 1024 * 1024 * 3; // 3MB
-const ACCEPTED_FILE_TYPES = ['image/png','image/jpeg','image/jpg', 'image/png','image/webp', 'application/pdf'];
+const ACCEPTED_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
+const ACCEPTED_FILE_TYPES = [...ACCEPTED_IMAGE_TYPES, 'application/pdf'];
+
+const hasFile = (files: any) => !!files?.length
+
 export const zodFileValidation = z.any()
   .refine(files => files?.length == 1, 'Ce fichier est obligatoire.')
-  .refine(files => files ? ACCEPTED_FILE_TYPES.includes(files[0]?.type) : true, { message: 'Please choose PNG, JPEG or PDF format files only' })
-  .refine(files => files ? files[0]?.size <= MAX_UPLOAD_SIZE : true, 'File size must be less than 3MB')
+  .refine(files => files ? ACCEPTED_FILE_TYPES.includes(files[0]?.type) : true, { message: 'Formats acceptés : PNG, JPEG, WEBP ou PDF.' })
+  .refine(files => files ? files[0]?.size <= MAX_UPLOAD_SIZE : true, 'Le fichier doit faire moins de 3 Mo.')
 
+const zodImageValidation = z.any()
+  .refine(files => files?.length == 1, 'Ce fichier est obligatoire.')
+  .refine(files => files ? ACCEPTED_IMAGE_TYPES.includes(files[0]?.type) : true, { message: 'Formats acceptés : PNG, JPEG ou WEBP.' })
+  .refine(files => files ? files[0]?.size <= MAX_UPLOAD_SIZE : true, 'Le fichier doit faire moins de 3 Mo.')
+
+const zodOptionalFileValidation = z.any()
+  .refine(files => !hasFile(files) || ACCEPTED_FILE_TYPES.includes(files[0]?.type), { message: 'Formats acceptés : PNG, JPEG, WEBP ou PDF.' })
+  .refine(files => !hasFile(files) || files[0]?.size <= MAX_UPLOAD_SIZE, 'Le fichier doit faire moins de 3 Mo.')
+
+const yesNo = z.enum(["yes", "no"], { message: "Choisissez une option" })
+const fullName = z.string().min(1, { message: 'Entrez une valeur' }).max(50, { message: "Maximum 50 caractères" })
+const phoneNumber = z.string().refine(isValidPhoneNumber, { message: "Numéro de téléphone invalide" })
+const longText = z.string()
+  .min(1, { message: 'Entrez une valeur' })
+  .max(1000, { message: "Maximum 1000 caractères" })
+  .refine(text => text.trim().split(/\s+/).length <= 100, { message: "Le texte ne doit pas dépasser 100 mots" })
+
+/* Conditional follow-up fields (e.g. `medication` when `isOnMedication` is
+ * 'yes') are declared as required here and only validated when relevant:
+ * each step lists the fields to check in `steps[i].getValidationFields`. */
 export const participantDetailsSchema: ZodSchema = z.object({
-  /* Medical Informations */
+  /* Step 1: Medical information */
   gender: z.enum(["female", "male"], { message: "Choisissez une option" }),
-  guardianFullName: z.string().min(1, { message: 'Entrez une valeur' }).max(50),
-  guardianPhoneNumber: z.string().refine(isValidPhoneNumber, { message: "Numéro de téléphone invalide" }),
-  foodAllergy: z.array(z.string()).nonempty({ message: 'Choissisez une option' }),
-  nonFoodAllergy: z.array(z.string()).nonempty({ message: 'Choissisez une option' }),
-  allergyPrecaution: z.string().max(1000, { message: "Maximum 1000 caractères" }).optional(),
-  
-  illnessOrDisability: z.array(z.string()).nonempty({ message: 'Choissisez une option' }),
-  specialAccommodations: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  isOnMedication: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  medication: z.string().min(1, { message: 'Entrez une valeur' }).max(1000, { message: "Maximum 1000 caractères" }).refine(async text => text.split(' ').length <= 100, { message: "Le texte ne doit pas dépasser 100 mots", }),
-  needAssistance: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  hasBeenHospitalized: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  hospitalizationReasons: z.string().min(1, { message: 'Entrez une valeur' }).max(1000, { message: "Maximum 1000 caractères" }).refine(async text => text.split(' ').length <= 100, { message: "Le texte ne doit pas dépasser 100 mots", }),
+  guardianFullName: fullName,
+  guardianPhoneNumber: phoneNumber,
+  secondContactFullName: fullName,
+  secondContactPhoneNumber: phoneNumber,
 
-  haveRoommatePreference: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  firstRoommateId: z.string().min(1, {message: 'Choisissez une option'}),
-  secondRoommateId: z.string().optional(),
+  foodAllergy: z.array(z.string()).nonempty({ message: 'Choisissez une option' }),
+  nonFoodAllergy: z.array(z.string()).nonempty({ message: 'Choisissez une option' }),
 
-  needDepartureShuttle: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  departureCity: z.string().nonempty("Choisissez une option").max(1000, { message: "Maximum 1000 caractères" }),
-  needArrivalShuttle: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  arrivalCity: z.string().nonempty("Choisissez une option").max(1000, { message: "Maximum 1000 caractères" }),
-  cityOfResidence: z.string().nonempty("Choisissez une option").max(1000, { message: "Maximum 1000 caractères" }),
+  isOnMedication: yesNo,
+  medication: longText,
+  filePrescription: zodOptionalFileValidation,
 
-  haveTalent: z.enum(["yes", "no"], { message: "Choisissez une option" }),
-  talentDescription: z.string().min(1, { message: 'Entrez une valeur' }).max(1000, { message: "Maximum 1000 caractères" }).refine(async text => text.split(' ').length <= 100, { message: "Le texte ne doit pas dépasser 100 mots", }),
-  workshops: z.array(z.string()).length(4, { message: 'Vous devez classer tout les workshops' }),
+  hasIllnessOrDisability: yesNo,
+  illnessOrDisabilityDetails: longText,
 
-  /* Uploads */
-  filePhoto: zodFileValidation,
+  hasBeenHospitalized: yesNo,
+
+  specialAccommodations: yesNo,
+  specialAccommodationsDetails: longText,
+
+  /* Step 2: Logistics */
+  needDepartureShuttle: z.enum(["10h", "12h30", "no"], { message: "Choisissez une option" }),
+  estimatedArrivalTime: z.string()
+    .regex(/^\d{2}:\d{2}$/, { message: 'Entrez une heure' })
+    .refine(time => time < '15:00', { message: "L'arrivée doit avoir lieu avant 15h." }),
+  needArrivalShuttle: yesNo,
+  roommatePreference: z.string().max(100, { message: "Maximum 100 caractères" }).optional(),
+
+  /* Step 3: Activities */
+  haveTalent: yesNo,
+  talentDescription: longText,
+  workshops: z.array(z.string()).length(workshopOptions.length, { message: 'Vous devez classer tous les workshops' }),
+
+  /* Step 4: Uploads */
+  filePhoto: zodImageValidation,
+  fileIdentityDocument: zodFileValidation,
+  fileCodeOfConduct: zodFileValidation,
   fileParentalAuthorization: zodFileValidation,
 
-  /* Terms of agreement */
-  termsAgreement: z.boolean().default(false).refine(value => value === true, { message: "Vous devez accepter les Conditions Générales."}),
+  /* Step 5: Validation */
+  termsAgreement: z.boolean().default(false).refine(value => value === true, { message: "Vous devez certifier que les informations fournies sont exactes." }),
 })
 
 export const participantDetailsDefautValues = {
-  /* Medical Informations */
+  /* Step 1: Medical information */
   gender: '',
   guardianFullName: '',
   guardianPhoneNumber: '',
-  foodAllergy: '',
-  nonFoodAllergy: '',
-  allergyPrecaution: '',
-  
-  illnessOrDisability: '',
-  specialAccommodations: '',
+  secondContactFullName: '',
+  secondContactPhoneNumber: '',
+
+  foodAllergy: [],
+  nonFoodAllergy: [],
+
   isOnMedication: '',
   medication: '',
-  needAssistance: '',
+  filePrescription: undefined,
+
+  hasIllnessOrDisability: '',
+  illnessOrDisabilityDetails: '',
+
   hasBeenHospitalized: '',
-  hospitalizationReasons: '',
 
-  haveRoommatePreference: '',
-  firstRoommateId: '',
-  secondRoommateId: '',
+  specialAccommodations: '',
+  specialAccommodationsDetails: '',
 
+  /* Step 2: Logistics */
   needDepartureShuttle: '',
-  departureCity: '',
-  needArrivalShuttle: '', 
-  arrivalCity: '',
-  cityOfResidence: '',
+  estimatedArrivalTime: '',
+  needArrivalShuttle: '',
+  roommatePreference: '',
 
+  /* Step 3: Activities */
   haveTalent: '',
   talentDescription: '',
-  workshops: '',
+  workshops: [],
 
-  /* Uploads */
+  /* Step 4: Uploads */
   filePhoto: undefined,
+  fileIdentityDocument: undefined,
+  fileCodeOfConduct: undefined,
   fileParentalAuthorization: undefined,
 
-  /* Terms of agreement */
+  /* Step 5: Validation */
   termsAgreement: false,
 }

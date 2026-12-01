@@ -1,22 +1,78 @@
-import { Input, RadioGroup, RadioGroupItem, Separator, Textarea, PhoneInput } from '@mdm/ui'
+import { Input, Separator, Textarea, PhoneInput } from '@mdm/ui'
 import { motion } from 'framer-motion'
 import { UseFormReturn } from 'react-hook-form'
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@mdm/ui"
 import { CheckboxAndInput } from '@/app/components/forms/checkbox-and-input'
-import { useState } from 'react'
 import { RequiredAsterisk } from '@/app/components/forms/required-asterisk'
 import {
   foodAllergyOptions,
   genderOptions,
-  illnessOrDisabilityOptions,
   nonFoodAllergyOptions,
 } from '@mdm/shared'
+import { RadioField } from '../components/radio-field'
+
+const SectionTitle = ({ children }: { children: React.ReactNode }) => (
+  <>
+    <h2 className='text-base font-semibold leading-7 text-[#0284C7] mt-4'>{children}</h2>
+    <Separator className='mt-2 mb-6 bg-[#0284C7]'/>
+  </>
+)
+
+const NameField = ({ form, name, label }: { form: UseFormReturn, name: string, label: string }) => (
+  <FormField
+    control={form.control}
+    name={name}
+    render={({ field }) => (
+      <FormItem>
+        <FormLabel>{label} <RequiredAsterisk /></FormLabel>
+        <FormControl>
+          <Input placeholder="Nom et prénom" {...field} />
+        </FormControl>
+        <FormMessage />
+      </FormItem>
+    )}
+  />
+)
+
+const PhoneField = ({ form, name, label }: { form: UseFormReturn, name: string, label: string }) => (
+  <FormField
+    control={form.control}
+    name={name}
+    render={({ field }) => (
+      <FormItem className="flex flex-col mt-2 items-start">
+        <FormLabel className="text-left">{label} <RequiredAsterisk /></FormLabel>
+        <FormControl className="w-full">
+          <PhoneInput onValueChange={field.onChange} defaultValue={field.value} defaultCountry='MA' />
+        </FormControl>
+        <FormMessage />
+      </FormItem>
+    )}
+  />
+)
+
+const DetailsField = ({ form, name, label, description }: { form: UseFormReturn, name: string, label: string, description?: string }) => (
+  <FormField
+    control={form.control}
+    name={name}
+    render={({ field }) => (
+      <FormItem>
+        <FormLabel>{label} <RequiredAsterisk /></FormLabel>
+        {description && <FormDescription>{description}</FormDescription>}
+        <FormControl>
+          <Textarea placeholder="Maximum 100 mots" className="resize-none" {...field} />
+        </FormControl>
+        <FormMessage />
+      </FormItem>
+    )}
+  />
+)
 
 export const MedicalInformationStep = ({
   form,
@@ -25,9 +81,17 @@ export const MedicalInformationStep = ({
   form: UseFormReturn,
   delta: number
 }) => {
-  const [isOnMedication, setIsOnMedication] = useState(form.getValues('isOnMedication') === 'yes' ?? false)
-  const [hasBeenHospitalized, setHasBeenHospitalized] = useState(form.getValues('hasBeenHospitalized') === 'yes' ?? false)
-  
+  const isOnMedication = form.watch('isOnMedication') === 'yes'
+  const hasIllnessOrDisability = form.watch('hasIllnessOrDisability') === 'yes'
+  const needsSpecialAccommodations = form.watch('specialAccommodations') === 'yes'
+
+  const resetFields = (fields: string[]) => {
+    fields.forEach((field) => {
+      form.setValue(field, field.startsWith('file') ? undefined : '')
+      form.clearErrors(field)
+    })
+  }
+
   return (
     <motion.div
       initial={{ x: delta >= 0 ? '50%' : '-50%', opacity: 0 }}
@@ -35,304 +99,106 @@ export const MedicalInformationStep = ({
       transition={{ duration: 0.3, ease: 'easeInOut' }}
     >
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4 justify-between my-6'>
-
-        <FormField
-          control={form.control}
-          name="gender"
-          render={({ field }) => (
-            <FormItem className="space-y-3">
-              <FormLabel>Genre <RequiredAsterisk /></FormLabel>
-              <FormControl>
-                <RadioGroup
-                  onValueChange={(value) => field.onChange(value)}
-                  defaultValue={field.value}
-                  className="flex flex-col space-y-1"
-                >
-                  {genderOptions.map((option) => (
-                    <FormItem key={option.value} className="flex items-center space-x-3 space-y-0">
-                      <RadioGroupItem value={option.value} />
-                      <FormLabel className="font-normal">{option.label}</FormLabel>
-                    </FormItem>
-                  ))}
-                </RadioGroup>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <RadioField form={form} name="gender" label="Genre" options={genderOptions} />
       </div>
 
-      <h2 className='text-base font-semibold leading-7 text-[#0284C7]'>
-        Informations personnelles du tuteur
-      </h2>
-      <Separator className='mt-2 mb-6 bg-[#0284C7]'/>
+      {/* Guardian */}
+      <SectionTitle>Parent / Tuteur</SectionTitle>
+
+      <p className='text-gray-600 font-light text-sm mb-2'>
+        <span className='font-semibold'>Important :</span> ces informations doivent correspondre à celles renseignées dans l&apos;autorisation parentale.
+      </p>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4 justify-between my-6'>
-        {/* Guardian Full Name */}
-        <FormField
-          control={form.control}
-          name="guardianFullName"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Nom et Prénom du tuteur<RequiredAsterisk /></FormLabel>
-              <FormControl>
-                <Input placeholder="Entrez un nom complet" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-    
-        {/* Guardian Phone Number */}
-        <FormField
-          control={form.control}
-          name="guardianPhoneNumber"
-          render={({ field }) => (
-            <FormItem className="flex flex-col mt-2 items-start">
-              <FormLabel className="text-left">Téléphone du tuteur <RequiredAsterisk /></FormLabel>
-              <FormControl className="w-full">
-                <PhoneInput onValueChange={field.onChange} defaultValue={field.value} defaultCountry='MA' />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <NameField form={form} name="guardianFullName" label="Nom et prénom de l'un de vos parents / tuteurs" />
+        <PhoneField form={form} name="guardianPhoneNumber" label="Numéro de téléphone" />
+        <NameField form={form} name="secondContactFullName" label="Deuxième contact : nom et prénom" />
+        <PhoneField form={form} name="secondContactPhoneNumber" label="Deuxième contact : numéro de téléphone" />
       </div>
 
-      <h2 className='text-base font-semibold leading-7 text-[#0284C7]'>
-        Allergies et intolérances
-      </h2>
-      <Separator className='mt-2 mb-6 bg-[#0284C7]'/>
+      {/* Allergies & medical information */}
+      <SectionTitle>Allergies et informations médicales</SectionTitle>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4 justify-between my-6'>
-        {/* Food Allergy */}
         <CheckboxAndInput
           name="foodAllergy"
           form={form}
-          label="Allergies Alimentaires"
+          label="Avez-vous des allergies alimentaires ou un régime spécifique ?"
           options={foodAllergyOptions}
           required={true}
-        ></CheckboxAndInput>
+          addOptionLabel="+ Autre (à préciser)"
+        />
 
-        {/* Non-Food Allergy */}
         <CheckboxAndInput
           name="nonFoodAllergy"
           form={form}
-          label="Allergies non Alimentaires"
+          label="Avez-vous des allergies non alimentaires ?"
           options={nonFoodAllergyOptions}
           required={true}
-        ></CheckboxAndInput>
-      </div>
-
-      <div className='grid grid-cols-1 justify-between my-4'>
-        {/* Allergy Precaution */}
-        <FormField
-          control={form.control}
-          name="allergyPrecaution"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>En cas de réaction allergique, des précautions sont-elles nécessaires (procédure, médicament spécifiques...) ?
-              </FormLabel>
-              <FormControl>
-              <Textarea
-                placeholder="Entrez votre réponse"
-                className="resize-none"
-                {...field}
-              />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          addOptionLabel="+ Autre (à préciser)"
         />
       </div>
 
-      <h2 className='text-base font-semibold leading-7 text-[#0284C7] mt-4'>
-        Santé
-      </h2>
-      <Separator className='mt-2 mb-6 bg-[#0284C7]'/>
-      
       <div className='mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 justify-between'>
-        {/* Illness or Disability */}
-        <CheckboxAndInput
-          name="illnessOrDisability"
+        <RadioField
           form={form}
-          label="Souffrez-vous d’une maladie chronique ou d’un handicap ?"
-          options={illnessOrDisabilityOptions}
-          required={true}
-        ></CheckboxAndInput>
-
-        {/* Special Accommodations */}
-        <FormField
-          control={form.control}
-          name="specialAccommodations"
-          render={({ field }) => (
-            <FormItem className="space-y-3">
-              <FormLabel>Avez-vous besoin d&apos;un aménagement ou d&apos;une attention particulière pendant le tournoi ? <RequiredAsterisk /></FormLabel>
-              <FormControl>
-                <RadioGroup
-                  onValueChange={(value) => field.onChange(value)}
-                  defaultValue={field.value}
-                  className="flex flex-col space-y-1"
-                >
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <RadioGroupItem value="yes" />
-                    <FormLabel className="font-normal"> Oui </FormLabel>
-                  </FormItem>
-
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <RadioGroupItem value="no" />
-                    <FormLabel className="font-normal"> Non </FormLabel>
-                  </FormItem>
-                </RadioGroup>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        {/* Is On Medication */}
-        <FormField
-          control={form.control}
           name="isOnMedication"
-          render={({ field }) => (
-            <FormItem className="space-y-3">
-              <FormLabel>Suivez-vous actuellement un traitement médical ? <RequiredAsterisk /></FormLabel>
-              <FormControl>
-                <RadioGroup
-                  onValueChange={(value) => {
-                    setIsOnMedication(value === 'yes')
-                    if (value === 'no') {
-                      form.setValue('medication', '')
-                      form.clearErrors('medication')
-                      form.setValue('needAssistance', '')
-                      form.clearErrors('needAssistance')
-                    }
-                    field.onChange(value)
-                  }}
-                  defaultValue={field.value}
-                  className="flex flex-col space-y-1"
-                >
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <RadioGroupItem value="yes" />
-                    <FormLabel className="font-normal"> Oui </FormLabel>
-                  </FormItem>
-
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <RadioGroupItem value="no" />
-                    <FormLabel className="font-normal"> Non </FormLabel>
-                  </FormItem>
-                </RadioGroup>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          label="Suivez-vous actuellement un traitement médical ?"
+          onValueChange={(value) => {
+            if (value === 'no') resetFields(['medication'])
+          }}
         />
 
-        {/* Medication */}
         {isOnMedication &&
-          <FormField
-            control={form.control}
+          <DetailsField
+            form={form}
             name="medication"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Veuillez préciser les médicaments que vous prenez, et à quel moment de la journée <RequiredAsterisk /></FormLabel>
-                <FormControl>
-                <Textarea
-                  placeholder="Maximum 100 mots"
-                  className="resize-none"
-                  {...field}
-                />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        }
-        
-        {/* Need Assistance */}
-        {isOnMedication &&
-          <FormField
-            control={form.control}
-            name="needAssistance"
-            render={({ field }) => (
-              <FormItem className="space-y-3">
-                <FormLabel>Avez-vous besoin d&apos;une assistance pour la prise de médicament ?<RequiredAsterisk /></FormLabel>
-                <FormControl>
-                  <RadioGroup
-                    onValueChange={(value) => field.onChange(value)}
-                    defaultValue={field.value}
-                    className="flex flex-col space-y-1"
-                  >
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <RadioGroupItem value="yes" />
-                      <FormLabel className="font-normal"> Oui </FormLabel>
-                    </FormItem>
-
-                    <FormItem className="flex items-center space-x-3 space-y-0">
-                      <RadioGroupItem value="no" />
-                      <FormLabel className="font-normal"> Non </FormLabel>
-                    </FormItem>
-                  </RadioGroup>
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+            label="Merci de préciser le traitement"
           />
         }
 
-        {/* Has Been Hospitalized */}
-        <FormField
-          control={form.control}
-          name="hasBeenHospitalized"
-          render={({ field }) => (
-            <FormItem className="space-y-3">
-              <FormLabel>Avez-vous déjà été hospitalisé ? <RequiredAsterisk /></FormLabel>
-              <FormControl>
-                <RadioGroup
-                  onValueChange={(value) => {
-                    setHasBeenHospitalized(value === 'yes')
-                    if (value === 'no') {
-                      form.setValue('hospitalizationReasons', '')
-                      form.clearErrors('hospitalizationReasons')
-                    }
-                    field.onChange(value)
-                  }}
-                  defaultValue={field.value}
-                  className="flex flex-col space-y-1"
-                >
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <RadioGroupItem value="yes" />
-                    <FormLabel className="font-normal"> Oui </FormLabel>
-                  </FormItem>
-
-                  <FormItem className="flex items-center space-x-3 space-y-0">
-                    <RadioGroupItem value="no" />
-                    <FormLabel className="font-normal"> Non </FormLabel>
-                  </FormItem>
-                </RadioGroup>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+        <RadioField
+          form={form}
+          name="hasIllnessOrDisability"
+          label="Souffrez-vous d'une maladie chronique ou d'un handicap ?"
+          onValueChange={(value) => {
+            if (value === 'no') resetFields(['illnessOrDisabilityDetails'])
+          }}
         />
 
-        {hasBeenHospitalized &&
-          <FormField
-            control={form.control}
-            name="hospitalizationReasons"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Quelles étaient les raisons de votre hospitalisation ?<RequiredAsterisk /></FormLabel>
-                <FormControl>
-                <Textarea
-                  placeholder="Maximum 100 mots"
-                  className="resize-none"
-                  {...field}
-                />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+        {hasIllnessOrDisability &&
+          <DetailsField
+            form={form}
+            name="illnessOrDisabilityDetails"
+            label="Lequel / laquelle ?"
+          />
+        }
+
+        <RadioField
+          form={form}
+          name="hasBeenHospitalized"
+          label="Avez-vous déjà été hospitalisé(e) ?"
+        />
+      </div>
+
+      {/* Specific needs */}
+      <SectionTitle>Besoins spécifiques</SectionTitle>
+
+      <div className='grid grid-cols-1 md:grid-cols-2 gap-6 justify-between my-6'>
+        <RadioField
+          form={form}
+          name="specialAccommodations"
+          label="Avez-vous des besoins spécifiques dont nous devrions tenir compte durant l'événement (mobilité réduite, assistance particulière, etc.) ?"
+          onValueChange={(value) => {
+            if (value === 'no') resetFields(['specialAccommodationsDetails'])
+          }}
+        />
+
+        {needsSpecialAccommodations &&
+          <DetailsField
+            form={form}
+            name="specialAccommodationsDetails"
+            label="De quels aménagements avez-vous besoin ?"
           />
         }
       </div>

@@ -73,39 +73,46 @@ export const applicationsColumns = [
 ];
 
 export const participantDetailsColumns = [
+  // Identity (1-4)
   { header: 'Id', key: 'id', width: 5 },
   { header: 'User Id', key: 'user-id', width: 5 },
   { header: 'First Name', key: 'first-name', width: 15 },
   { header: 'Last Name', key: 'last-name', width: 15 },
-  { header: 'Gender', key: 'gender', width: 15 },
-  { header: 'Guardian Full Name', key: 'gender', width: 15 },
-  { header: 'Guradian Phone Number', key: 'gender', width: 15 },
 
+  // Medical information (5-19)
+  { header: 'Gender', key: 'gender', width: 10 },
+  { header: 'Guardian Full Name', key: 'guardian-full-name', width: 20 },
+  { header: 'Guardian Phone Number', key: 'guardian-phone-number', width: 18 },
+  { header: 'Second Contact Full Name', key: 'second-contact-full-name', width: 20 },
+  { header: 'Second Contact Phone Number', key: 'second-contact-phone-number', width: 18 },
   { header: 'Food Allergy', key: 'food-allergy', width: 20 },
   { header: 'Non-Food Allergy', key: 'non-food-allergy', width: 20 },
-  { header: 'Allergy Precaution', key: 'allergy-precaution', width: 25 },
-  { header: 'Illness or Disability', key: 'illness-or-disability', width: 25 },
-  { header: 'Is On Medication', key: 'is-on-medication', width: 15 },
+  { header: 'Is On Medication', key: 'is-on-medication', width: 10 },
   { header: 'Medication', key: 'medication', width: 25 },
-  { header: 'Need Assistance', key: 'need-assistance', width: 15 },
-  { header: 'Special Accommodations', key: 'special-accommodations', width: 25 },
-  { header: 'Has Been Hospitalized', key: 'has-been-hospitalized', width: 20 },
-  { header: 'Hospitalization Reasons', key: 'hospitalization-reasons', width: 30 },
+  { header: 'Prescription', key: 'prescription', width: 10 },
+  { header: 'Has Illness or Disability', key: 'has-illness-or-disability', width: 10 },
+  { header: 'Illness or Disability Details', key: 'illness-or-disability-details', width: 25 },
+  { header: 'Has Been Hospitalized', key: 'has-been-hospitalized', width: 10 },
+  { header: 'Special Needs', key: 'special-accommodations', width: 10 },
+  { header: 'Special Needs Details', key: 'special-accommodations-details', width: 25 },
 
-  { header: 'Have Roommate Preference', key: 'have-roommate-preference', width: 10 },
-  { header: 'First Roommate', key: 'first-roommate-id', width: 20 },
-  { header: 'Second Roommate', key: 'second-roommate-id', width: 20 },
+  // Logistics (20-23)
+  { header: 'Departure Shuttle', key: 'need-departure-shuttle', width: 15 },
+  { header: 'Estimated Arrival Time', key: 'estimated-arrival-time', width: 10 },
+  { header: 'Return Shuttle', key: 'need-arrival-shuttle', width: 10 },
+  { header: 'Roommate Preference', key: 'roommate-preference', width: 20 },
 
-  { header: 'Need Departure Shuttle', key: 'need-departure-shuttle', width: 10 },
-  { header: 'Need Arrival Shuttle', key: 'need-arrival-shuttle', width: 10 },
-  { header: 'City of Residence', key: 'city-of-residence', width: 10 },
-
+  // Activities (24-26)
   { header: 'Have Talent', key: 'have-talent', width: 10 },
-  { header: 'Talent Description', key: 'talent-description', width: 20 },
+  { header: 'Talent Description', key: 'talent-description', width: 25 },
   { header: 'Workshops', key: 'workshops', width: 45 },
 
-  { header: 'Photo', key: 'regulations', width: 10 },
-  { header: 'Parental Authorization', key: 'cnie', width: 10 },
+  // Files (27-30)
+  { header: 'Photo', key: 'photo', width: 10 },
+  { header: 'Identity Document', key: 'identity-document', width: 10 },
+  { header: 'Code of Conduct', key: 'code-of-conduct', width: 10 },
+  { header: 'Parental Authorization', key: 'parental-authorization', width: 10 },
 
+  // Status (31)
   { header: 'Status', key: 'status', width: 15 },
 ];

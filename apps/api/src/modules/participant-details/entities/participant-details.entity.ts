@@ -21,74 +21,72 @@ export class ParticipantDetails {
 
   /* FORM FIELDS */
 
+  /* Step 1: Medical information */
   @Column({ type: 'varchar', default: '' })
   gender: string;
 
+  // Guardian & second emergency contact
   @Column({ type: 'varchar', default: '' })
   guardianFullName: string;
 
   @Column({ type: 'varchar', default: '' })
   guardianPhoneNumber: string;
-  
-  // Allergies
+
+  @Column({ type: 'varchar', default: '' })
+  secondContactFullName: string;
+
+  @Column({ type: 'varchar', default: '' })
+  secondContactPhoneNumber: string;
+
+  // Allergies (JSON arrays: known option values + free-text "other" entries)
   @Column({ type: 'varchar', default: '[]' })
   foodAllergy: string;
 
   @Column({ type: 'varchar', default: '[]' })
   nonFoodAllergy: string;
-  
-  @Column({ type: 'text', nullable: true })
-  allergyPrecaution: string
 
-  // Illness & Disability
-  @Column({ type: 'varchar', default: '[]' })
-  illnessOrDisability: string;
-
+  // Medical treatment
   @Column({ type: 'varchar', default: '' })
   isOnMedication: string;
 
   @Column({ type: 'text', nullable: true })
   medication: string;
 
+  // Chronic illness or disability
   @Column({ type: 'varchar', default: '' })
-  needAssistance: string;
+  hasIllnessOrDisability: string;
 
   @Column({ type: 'text', nullable: true })
-  specialAccommodations: string;
+  illnessOrDisabilityDetails: string;
 
   @Column({ type: 'varchar', default: '' })
   hasBeenHospitalized: string;
 
+  // Specific needs ('yes' | 'no') and the accommodations requested
   @Column({ type: 'text', nullable: true })
-  hospitalizationReasons: string;
+  specialAccommodations: string;
 
-  // Roommates
-  @Column({ type: 'varchar', default: '' })
-  haveRoommatePreference: string;
+  @Column({ type: 'text', nullable: true })
+  specialAccommodationsDetails: string;
 
-  @Column({ type: 'varchar', default: '' })
-  firstRoommateId: string;
+  /* Step 2: Logistics */
 
-  @Column({ type: 'varchar', default: '' })
-  secondRoommateId: string;
-
-  // Transport
+  // '10h' | '12h30' | 'no' (see departureShuttleOptions in @mdm/shared)
   @Column({ type: 'varchar', default: '' })
   needDepartureShuttle: string;
 
+  // 'HH:mm', only when no outbound shuttle is needed
   @Column({ type: 'varchar', default: '' })
-  departureCity: string;
+  estimatedArrivalTime: string;
 
+  // Return shuttle ('yes' | 'no')
   @Column({ type: 'varchar', default: '' })
   needArrivalShuttle: string;
 
   @Column({ type: 'varchar', default: '' })
-  arrivalCity: string;
+  roommatePreference: string;
 
-  @Column({ type: 'varchar', default: '' })
-  cityOfResidence: string;
-
-  // Activities & Workshops
+  /* Step 3: Activities & Workshops */
   @Column({ type: 'varchar', default: '' })
   haveTalent: string;
 
@@ -104,7 +102,50 @@ export class ParticipantDetails {
   filePhotoUrl: string;
 
   @Column({ type: 'varchar', nullable: true })
+  fileIdentityDocumentUrl: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  fileCodeOfConductUrl: string;
+
+  @Column({ type: 'varchar', nullable: true })
   fileParentalAuthorizationUrl: string;
+
+  @Column({ type: 'varchar', nullable: true })
+  filePrescriptionUrl: string;
+
+  /* LEGACY FIELDS
+   * Asked by the previous edition's form and no longer collected. Kept so the
+   * answers already stored are not lost; nothing writes them anymore. */
+
+  @Column({ type: 'text', nullable: true })
+  allergyPrecaution: string
+
+  @Column({ type: 'varchar', default: '[]' })
+  illnessOrDisability: string;
+
+  @Column({ type: 'varchar', default: '' })
+  needAssistance: string;
+
+  @Column({ type: 'text', nullable: true })
+  hospitalizationReasons: string;
+
+  @Column({ type: 'varchar', default: '' })
+  haveRoommatePreference: string;
+
+  @Column({ type: 'varchar', default: '' })
+  firstRoommateId: string;
+
+  @Column({ type: 'varchar', default: '' })
+  secondRoommateId: string;
+
+  @Column({ type: 'varchar', default: '' })
+  departureCity: string;
+
+  @Column({ type: 'varchar', default: '' })
+  arrivalCity: string;
+
+  @Column({ type: 'varchar', default: '' })
+  cityOfResidence: string;
 
   /* createAt & updatedAt */
   @CreateDateColumn()
@@ -112,5 +153,5 @@ export class ParticipantDetails {
 
   @UpdateDateColumn()
   updatedAt: Date;
-  
+
 }

@@ -1,6 +1,7 @@
 import { IsOptional, IsString } from 'class-validator';
 
 export class CreateParticipantDetailsDto {
+  /* Step 1: Medical information */
   @IsString()
   @IsOptional()
   gender: string;
@@ -12,7 +13,15 @@ export class CreateParticipantDetailsDto {
   @IsString()
   @IsOptional()
   guardianPhoneNumber: string;
-  
+
+  @IsString()
+  @IsOptional()
+  secondContactFullName: string;
+
+  @IsString()
+  @IsOptional()
+  secondContactPhoneNumber: string;
+
   @IsString()
   @IsOptional()
   foodAllergy: string;
@@ -20,14 +29,6 @@ export class CreateParticipantDetailsDto {
   @IsString()
   @IsOptional()
   nonFoodAllergy: string;
-
-  @IsString()
-  @IsOptional()
-  allergyPrecaution: string;
-
-  @IsString()
-  @IsOptional()
-  illnessOrDisability: string;
 
   @IsString()
   @IsOptional()
@@ -39,11 +40,11 @@ export class CreateParticipantDetailsDto {
 
   @IsString()
   @IsOptional()
-  needAssistance: string;
+  hasIllnessOrDisability: string;
 
   @IsString()
   @IsOptional()
-  specialAccommodations: string;
+  illnessOrDisabilityDetails: string;
 
   @IsString()
   @IsOptional()
@@ -51,27 +52,20 @@ export class CreateParticipantDetailsDto {
 
   @IsString()
   @IsOptional()
-  hospitalizationReasons: string;
+  specialAccommodations: string;
 
   @IsString()
   @IsOptional()
-  haveRoommatePreference: string;
+  specialAccommodationsDetails: string;
 
-  @IsString()
-  @IsOptional()
-  firstRoommateId: string;
-
-  @IsString()
-  @IsOptional()
-  secondRoommateId: string;
-
+  /* Step 2: Logistics */
   @IsString()
   @IsOptional()
   needDepartureShuttle: string;
 
   @IsString()
   @IsOptional()
-  departureCity: string;
+  estimatedArrivalTime: string;
 
   @IsString()
   @IsOptional()
@@ -79,13 +73,9 @@ export class CreateParticipantDetailsDto {
 
   @IsString()
   @IsOptional()
-  arrivalCity: string;
+  roommatePreference: string;
 
-  @IsString()
-  @IsOptional()
-  cityOfResidence: string;
-
-  // Talent show
+  /* Step 3: Activities */
   @IsString()
   @IsOptional()
   haveTalent: string;
@@ -97,4 +87,25 @@ export class CreateParticipantDetailsDto {
   @IsString()
   @IsOptional()
   workshops: string;
+
+  /* Step 4: Uploads (S3 keys, set once the files are uploaded) */
+  @IsString()
+  @IsOptional()
+  filePhotoUrl: string;
+
+  @IsString()
+  @IsOptional()
+  fileIdentityDocumentUrl: string;
+
+  @IsString()
+  @IsOptional()
+  fileCodeOfConductUrl: string;
+
+  @IsString()
+  @IsOptional()
+  fileParentalAuthorizationUrl: string;
+
+  @IsString()
+  @IsOptional()
+  filePrescriptionUrl: string;
 }

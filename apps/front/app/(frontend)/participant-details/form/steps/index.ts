@@ -1,3 +1,5 @@
+import { WORKSHOPS_ENABLED } from "../config"
+
 type Step = {
   id: string,
   name: string,
@@ -10,37 +12,38 @@ export const steps: Step[] = [
     name: 'Informations Médicales',
     getValidationFields: (formState) => {
       const isOnMedication = formState?.isOnMedication === 'yes'
-      const hasBeenHospitalized = formState?.hasBeenHospitalized === 'yes'
+      const hasIllnessOrDisability = formState?.hasIllnessOrDisability === 'yes'
+      const needsSpecialAccommodations = formState?.specialAccommodations === 'yes'
 
       return [
         'gender',
         'guardianFullName',
         'guardianPhoneNumber',
+        'secondContactFullName',
+        'secondContactPhoneNumber',
         'foodAllergy',
         'nonFoodAllergy',
-        'illnessOrDisability',
-        'specialAccommodations',
         'isOnMedication',
-        ...(isOnMedication ? ['medication', 'needAssistance'] : []),
+        ...(isOnMedication ? ['medication'] : []),
+        'hasIllnessOrDisability',
+        ...(hasIllnessOrDisability ? ['illnessOrDisabilityDetails'] : []),
         'hasBeenHospitalized',
-        ...(hasBeenHospitalized ? ['hospitalizationReasons'] : []),
+        'specialAccommodations',
+        ...(needsSpecialAccommodations ? ['specialAccommodationsDetails'] : []),
       ]
     }
   },
   {
     id: 'Step 2',
-    name: 'Logistiques',
+    name: 'Logistique',
     getValidationFields: (formState) => {
-      const haveRoommatePreference = formState?.haveRoommatePreference === 'yes'
-      const needDepartureShuttle = formState?.needDepartureShuttle === 'yes'
-      const needArrivalShuttle = formState?.needArrivalShuttle === 'yes'
+      const comesByOwnMeans = formState?.needDepartureShuttle === 'no'
 
       return [
-        'haveRoommatePreference',
-        ...(haveRoommatePreference ? ['firstRoommateId'] : []),
         'needDepartureShuttle',
+        ...(comesByOwnMeans ? ['estimatedArrivalTime'] : []),
         'needArrivalShuttle',
-        ...(needDepartureShuttle || needArrivalShuttle ? ['cityOfResidence'] : []),
+        'roommatePreference',
       ]
     }
   },
@@ -53,7 +56,7 @@ export const steps: Step[] = [
       return [
         'haveTalent',
         ...(haveTalent ? ['talentDescription'] : []),
-        'workshops',
+        ...(WORKSHOPS_ENABLED ? ['workshops'] : []),
       ]
     }
   },
@@ -61,16 +64,16 @@ export const steps: Step[] = [
     id: 'Step 4',
     name: 'Uploads',
     getValidationFields: (formState) => {
+      /* A file uploaded in an earlier session only exists as its URL, so it
+       * is not required again unless the participant replaces it. */
       const isFileUploaded = (key: string) => !!formState?.[`${key}Url`]
 
-      return [
-        !isFileUploaded('filePhoto') ? 'filePhoto' : '',
-        !isFileUploaded('fileParentalAuthorization') ? 'fileParentalAuthorization' : '',
-      ]
+      return ['filePhoto', 'fileIdentityDocument', 'fileCodeOfConduct', 'fileParentalAuthorization']
+        .filter((key) => !isFileUploaded(key))
     }
   },
-  { 
-    id: 'Step 5', 
+  {
+    id: 'Step 5',
     name: 'Validation',
     getValidationFields: () => (['termsAgreement'])
   }
@@ -81,6 +84,4 @@ export { MedicalInformationStep } from "./medical-information.step"
 export { LogisticsStep } from "./logistics.step"
 export { ActivitiesStep } from "./activities.step"
 export { UploadStep } from './upload.step'
-export { ValidationStep } from './validation.step'
-
-
+export { ValidationStep } from './validation.step'

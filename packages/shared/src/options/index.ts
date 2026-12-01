@@ -10,3 +10,4 @@ export * from "./non-food-allergy";
 export * from "./illness-or-disability";
 export * from "./workshop";
 export * from "./guardian"
+export * from "./shuttle"
