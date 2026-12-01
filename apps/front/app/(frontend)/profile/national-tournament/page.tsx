@@ -2,7 +2,6 @@
 
 import { Badge, Button, Separator } from "@mdm/ui"
 import { useAtomValue } from "jotai";
-import { userAtom } from "@/app/store/userAtom";
 import { participantDetailsAtom } from "@/app/store/participantDetailsAtom";
 import {
   Card,
@@ -14,6 +13,8 @@ import {
 } from "@mdm/ui";
 import { formatDate } from "@mdm/utils";
 import { useRouter } from "next/navigation";
+import { applicationAtom } from "@/app/store/applicationAtom";
+import { teamAtom } from "@/app/store/teamAtom";
 
 const getBadgeClassname = (status: string) => {
   switch(status) {
@@ -25,12 +26,15 @@ const getBadgeClassname = (status: string) => {
 }
 
 
-export default function ParticipantDetailsPage() {
+export default function NationalTournamentPage() {
   const router = useRouter()
-  const user = useAtomValue(userAtom)
   const participantDetails = useAtomValue(participantDetailsAtom)
+  const application = useAtomValue(applicationAtom)
+  const team = useAtomValue(teamAtom)
+  const teamStatus = team?.status
+  const applicationStatus = application?.status?.status
 
-  if (!user?.qualified) {
+  if (applicationStatus !== 'FINALIST' || teamStatus !== 'FINALIST') {
     router.push('/profile/account')
     return
   }

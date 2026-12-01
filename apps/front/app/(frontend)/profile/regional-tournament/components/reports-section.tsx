@@ -117,7 +117,7 @@ const ReportsSection = ({ reportType, canUpload }: { reportType: "INTERMEDIATE" 
 
   if (!team) return null
   if ((reportType === "FINAL" || reportType === "PRESENTATION") && team.review?.intermediateReportDecision !== "PASS") return null
-  if (reportType === "INTERMEDIATE" && team.status !== "APPROVED") return null
+  if (reportType === "INTERMEDIATE" && !["APPROVED", "FINALIST"].includes(team.status)) return null
 
   const isTeamLeader = team.leader?.id === user?.id
   const problemNumbers = Array.from(

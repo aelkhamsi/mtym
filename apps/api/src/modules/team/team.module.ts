@@ -9,7 +9,6 @@ import { TeamAccessCodeService } from './services/team-access-code.service';
 import { TeamAccessCodeController } from './controllers/team-access-code.controller';
 import { TeamMembership } from './entities/team-membership.entity';
 import { TeamMembershipService } from './services/team-membership.service';
-import { teamCommands } from './commands';
 import { TeamReport } from './entities/team-report.entity';
 import { TeamReportService } from './services/team-report.service';
 import { MediaModule } from '../media/media.module';
@@ -36,7 +35,6 @@ import { TeamReview } from './entities/team-review.entity';
     TeamMembershipService,
     TeamReportService,
     TeamReviewService,
-    ...teamCommands,
   ],
 })
 export class TeamModule {}

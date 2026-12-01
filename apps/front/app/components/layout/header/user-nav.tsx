@@ -76,7 +76,7 @@ export function UserNav({
 
           <DropdownMenuSeparator />
 
-          {user?.team?.status === 'APPROVED' && 
+          {['APPROVED', 'FINALIST'].includes(user?.team?.status) && 
             <DropdownMenuItem
               onClick={() => router.push('/profile/regional-tournament')}
               className="hover:cursor-pointer"

@@ -45,7 +45,11 @@ export class TeamReportService {
       if (team.review?.intermediateReportDecision !== DecisionEnum.PASS) {
         throw new ForbiddenException('Final reports are not available for this team');
       }
-    } else if (![TeamStatus.NEW, TeamStatus.APPROVED].includes(team.status)) {
+    } else if (
+      ![TeamStatus.NEW, TeamStatus.APPROVED, TeamStatus.FINALIST].includes(
+        team.status,
+      )
+    ) {
       throw new ForbiddenException(
         'Reports are not available for this team status',
       );

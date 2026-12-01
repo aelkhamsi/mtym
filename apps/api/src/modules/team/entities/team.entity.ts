@@ -18,6 +18,7 @@ export enum TeamStatus {
   NEW = 'NEW',
   DECLINED = 'DECLINED',
   INCOMPLETE = 'INCOMPLETE',
+  FINALIST = 'FINALIST',
 }
 
 export enum QualifCenter {

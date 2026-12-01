@@ -14,13 +14,15 @@ export type Status =
   | "APPROVED"
   | "NEW"
   | "DECLINED"
-  | "INCOMPLETE";
+  | "INCOMPLETE"
+  | "FINALIST";
 
 export const statusOptions = [
   { value: "APPROVED", label: "APPROVED" },
   { value: "NEW", label: "NEW" },
   { value: "DECLINED", label: "DECLINED" },
   { value: "INCOMPLETE", label: "INCOMPLETE" },
+  { value: "FINALIST", label: "FINALIST" },
 ]
 
 export const getStatusClassname = (status: Status, size: "sm" | "md") => {
@@ -39,6 +41,9 @@ export const getStatusClassname = (status: Status, size: "sm" | "md") => {
       break;
     case "INCOMPLETE":
       colorClassname = "bg-[#FFE380] text-black";
+      break;
+    case "FINALIST":
+      colorClassname = "bg-[#7B61FF] text-white";
       break;
   }
 
@@ -110,6 +115,7 @@ const TeamStatus = ({
           <SelectItem value="NEW"><StatusCard value="NEW" /></SelectItem>
           <SelectItem value="DECLINED"><StatusCard value="DECLINED" /></SelectItem>
           <SelectItem value="INCOMPLETE"><StatusCard value="INCOMPLETE" /></SelectItem>
+          <SelectItem value="FINALIST"><StatusCard value="FINALIST" /></SelectItem>
         </SelectContent>
       </Select>
     </div>

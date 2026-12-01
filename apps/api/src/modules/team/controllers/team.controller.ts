@@ -334,17 +334,4 @@ export class TeamController {
   delete(@Param('id') id: string) {
     return this.teamService.delete(+id);
   }
-
-  /* Admin-only: recomputes every team's status from its members' application
-   * statuses, the same logic the `update-team-statuses` CLI command runs. */
-  @UseGuards(AdminGuard)
-  @Post('update-statuses')
-  async updateStatuses() {
-    const updated = await this.teamService.updateAllStatuses();
-
-    return {
-      updated,
-      statusCode: 200,
-    };
-  }
 }

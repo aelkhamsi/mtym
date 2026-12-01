@@ -35,6 +35,8 @@ const getBadgeClassname = (status: string) => {
       return 'bg-[#41D997] text-black';
     case 'QUALIFIED':
       return 'bg-[#D4AF37] text-black';
+    case 'FINALIST':
+      return 'bg-[#7B61FF] text-white';
     case 'REJECTED':
       return 'bg-[#BF2600] text-white';
     case 'NOT_VALID':

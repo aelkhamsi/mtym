@@ -15,7 +15,7 @@ import { qualificationCenters } from "./qualification-centers"
 
 const ParentalAuthorizationSection = () => {
   const team = useAtomValue(teamAtom)
-  if (!team || !team?.qualifCenter || !["APPROVED"].includes(team.status)) return null
+  if (!team || !team?.qualifCenter || !["APPROVED", "FINALIST"].includes(team.status)) return null
 
   const positiveReviewDecision = team?.review?.intermediateReportDecision === 'PASS'
   if (!positiveReviewDecision) return null

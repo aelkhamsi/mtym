@@ -17,7 +17,7 @@ const reglementGeneralDocumentUrl = "https://drive.google.com/file/d/1G_sEx3S3ba
 
 const CodeOfConductSection = () => {
   const team = useAtomValue(teamAtom)
-  if (!team?.qualifCenter || team.status !== "APPROVED" || team.review?.intermediateReportDecision !== "PASS") return null
+  if (!team?.qualifCenter || !["APPROVED", "FINALIST"].includes(team.status) || team.review?.intermediateReportDecision !== "PASS") return null
 
   const canUpload = true
 

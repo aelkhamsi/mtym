@@ -17,6 +17,7 @@ export type Status =
   | 'UPDATED'
   | 'VALIDATED'
   | 'QUALIFIED'
+  | 'FINALIST'
   | 'REJECTED'
   | 'NOT_VALID'
   | 'NOT_SURE';

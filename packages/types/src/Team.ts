@@ -4,7 +4,7 @@ export type Team = {
   slogan: string;
   quadrigram: string;
   qualifCenter: string;
-  status: "APPROVED" | "NEW" | "DECLINED" | "INCOMPLETE";
+  status: "APPROVED" | "NEW" | "DECLINED" | "INCOMPLETE" | "FINALIST";
   leader: any;
   users?: any[],
   review: any;

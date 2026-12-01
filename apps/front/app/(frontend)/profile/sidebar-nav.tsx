@@ -4,11 +4,11 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@mdm/utils"
 import { buttonVariants } from "@mdm/ui"
-import { userAtom } from "@/app/store/userAtom"
 import { useAtomValue } from "jotai"
 import { teamAtom } from "@/app/store/teamAtom"
+import { applicationAtom } from "@/app/store/applicationAtom"
 
-const getSidebarNavItems = (teamStatus?: string) => ([
+const getSidebarNavItems = (teamStatus?: string, applicationStatus?: string) => ([
   {
     title: "Compte",
     href: "/profile/account",
@@ -21,8 +21,12 @@ const getSidebarNavItems = (teamStatus?: string) => ([
     title: "Équipe",
     href: "/profile/team",
   },
-  ...(teamStatus === 'APPROVED' 
+  ...(teamStatus === 'APPROVED' || teamStatus === 'FINALIST'
     ? [{title: "Tournoi régional", href: "/profile/regional-tournament"}]
+    : []
+  ),
+  ...(teamStatus === 'FINALIST' && applicationStatus === 'FINALIST'
+    ? [{title: "Tournoi national", href: "/profile/national-tournament"}]
     : []
   ),
 ])
@@ -30,6 +34,9 @@ const getSidebarNavItems = (teamStatus?: string) => ([
 export function SidebarNav({className, ...props}:{className?: string}) {
   const pathname = usePathname()
   const team = useAtomValue(teamAtom)
+  const application = useAtomValue(applicationAtom)
+  const teamStatus = team?.status
+  const applicationStatus = application?.status?.status
 
   return (
     <nav
@@ -39,7 +46,7 @@ export function SidebarNav({className, ...props}:{className?: string}) {
       )}
       {...props}
     >
-      {getSidebarNavItems(team?.status)
+      {getSidebarNavItems(teamStatus, applicationStatus)
         .map((item) => (
           <Link
             key={item.href}
