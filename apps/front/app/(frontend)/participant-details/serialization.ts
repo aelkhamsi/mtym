@@ -7,7 +7,6 @@ export const fileFields = [
   { field: 'fileIdentityDocument', prefix: 'identityDocument' },
   { field: 'fileCodeOfConduct', prefix: 'codeOfConduct' },
   { field: 'fileParentalAuthorization', prefix: 'parentalAuthorization' },
-  { field: 'filePrescription', prefix: 'prescription' },
 ] as const
 
 const parseArray = (value: any) => {

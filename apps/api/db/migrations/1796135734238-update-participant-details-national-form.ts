@@ -13,11 +13,9 @@ export class UpdateParticipantDetailsNationalForm1796135734238 implements Migrat
         await queryRunner.query(`ALTER TABLE "participant-details" ADD "roommatePreference" character varying NOT NULL DEFAULT ''`);
         await queryRunner.query(`ALTER TABLE "participant-details" ADD "fileIdentityDocumentUrl" character varying`);
         await queryRunner.query(`ALTER TABLE "participant-details" ADD "fileCodeOfConductUrl" character varying`);
-        await queryRunner.query(`ALTER TABLE "participant-details" ADD "filePrescriptionUrl" character varying`);
     }
 
     public async down(queryRunner: QueryRunner): Promise<void> {
-        await queryRunner.query(`ALTER TABLE "participant-details" DROP COLUMN "filePrescriptionUrl"`);
         await queryRunner.query(`ALTER TABLE "participant-details" DROP COLUMN "fileCodeOfConductUrl"`);
         await queryRunner.query(`ALTER TABLE "participant-details" DROP COLUMN "fileIdentityDocumentUrl"`);
         await queryRunner.query(`ALTER TABLE "participant-details" DROP COLUMN "roommatePreference"`);

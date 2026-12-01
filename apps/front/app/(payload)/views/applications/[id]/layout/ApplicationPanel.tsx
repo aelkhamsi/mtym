@@ -9,6 +9,8 @@ import {
 } from "@mdm/ui"
 import { useState } from "react"
 import { Field, getApplicationSections } from "../application-mapper"
+import { getStatusClassname, Status } from "../../components/table/application-status"
+import PanelHeader from "./PanelHeader"
 
 const ApplicationPanel = ({
   application,
@@ -18,8 +20,19 @@ const ApplicationPanel = ({
   const [tab, setTab] = useState("personal")
   const applicationSections = getApplicationSections(application)
   
+  const status = application?.status?.status
+
   return (
     <Card>
+      <PanelHeader
+        status={status}
+        statusClassName={status ? getStatusClassname(status as Status, 'sm') : undefined}
+        dates={[
+          { label: 'Submitted', value: application?.createdAt },
+          { label: 'Last updated', value: application?.updatedAt },
+        ]}
+      />
+
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="w-full justify-start">
           <TabsTrigger className="text-md" value="personal"> Personal </TabsTrigger>
@@ -60,7 +73,7 @@ const ApplicationPanel = ({
   )
 }
 
-const ApplicationTab = ({
+export const ApplicationTab = ({
   title,
   fields,
 }: {

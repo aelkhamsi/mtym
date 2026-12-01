@@ -40,16 +40,6 @@ const Header = ({
           <h1 className="text-3xl font-bold">
             Application #{application?.id} - {application?.firstName} {application?.lastName}
           </h1>
-
-          <div className="mt-2 flex items-center gap-3">
-            <Badge className={getStatusClassname(status, 'sm')}>
-              {status}
-            </Badge>
-
-            <span className="text-muted-foreground text-sm">
-              Submitted on {formatDate(application?.createdAt)}
-            </span>
-          </div>
         </div>
 
         <div className="flex flex-col items-end gap-2">

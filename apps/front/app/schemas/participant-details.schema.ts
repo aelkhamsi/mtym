@@ -6,8 +6,6 @@ const MAX_UPLOAD_SIZE = 1024 * 1024 * 3; // 3MB
 const ACCEPTED_IMAGE_TYPES = ['image/png', 'image/jpeg', 'image/jpg', 'image/webp'];
 const ACCEPTED_FILE_TYPES = [...ACCEPTED_IMAGE_TYPES, 'application/pdf'];
 
-const hasFile = (files: any) => !!files?.length
-
 export const zodFileValidation = z.any()
   .refine(files => files?.length == 1, 'Ce fichier est obligatoire.')
   .refine(files => files ? ACCEPTED_FILE_TYPES.includes(files[0]?.type) : true, { message: 'Formats acceptés : PNG, JPEG, WEBP ou PDF.' })
@@ -17,10 +15,6 @@ const zodImageValidation = z.any()
   .refine(files => files?.length == 1, 'Ce fichier est obligatoire.')
   .refine(files => files ? ACCEPTED_IMAGE_TYPES.includes(files[0]?.type) : true, { message: 'Formats acceptés : PNG, JPEG ou WEBP.' })
   .refine(files => files ? files[0]?.size <= MAX_UPLOAD_SIZE : true, 'Le fichier doit faire moins de 3 Mo.')
-
-const zodOptionalFileValidation = z.any()
-  .refine(files => !hasFile(files) || ACCEPTED_FILE_TYPES.includes(files[0]?.type), { message: 'Formats acceptés : PNG, JPEG, WEBP ou PDF.' })
-  .refine(files => !hasFile(files) || files[0]?.size <= MAX_UPLOAD_SIZE, 'Le fichier doit faire moins de 3 Mo.')
 
 const yesNo = z.enum(["yes", "no"], { message: "Choisissez une option" })
 const fullName = z.string().min(1, { message: 'Entrez une valeur' }).max(50, { message: "Maximum 50 caractères" })
@@ -46,7 +40,6 @@ export const participantDetailsSchema: ZodSchema = z.object({
 
   isOnMedication: yesNo,
   medication: longText,
-  filePrescription: zodOptionalFileValidation,
 
   hasIllnessOrDisability: yesNo,
   illnessOrDisabilityDetails: longText,
@@ -92,7 +85,6 @@ export const participantDetailsDefautValues = {
 
   isOnMedication: '',
   medication: '',
-  filePrescription: undefined,
 
   hasIllnessOrDisability: '',
   illnessOrDisabilityDetails: '',

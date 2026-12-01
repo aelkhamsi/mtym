@@ -122,7 +122,6 @@ export const participantDetailsRowFactory = (participantDetails: any[], configSe
     nonFoodAllergy: details?.nonFoodAllergy,
     isOnMedication: details?.isOnMedication,
     medication: details?.medication,
-    filePrescription: fileLink(details?.filePrescriptionUrl),
     hasIllnessOrDisability: details?.hasIllnessOrDisability,
     illnessOrDisabilityDetails: details?.illnessOrDisabilityDetails,
     hasBeenHospitalized: details?.hasBeenHospitalized,

@@ -104,8 +104,4 @@ export class CreateParticipantDetailsDto {
   @IsString()
   @IsOptional()
   fileParentalAuthorizationUrl: string;
-
-  @IsString()
-  @IsOptional()
-  filePrescriptionUrl: string;
 }

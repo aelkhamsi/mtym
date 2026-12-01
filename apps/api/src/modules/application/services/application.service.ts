@@ -71,6 +71,7 @@ export class ApplicationService {
       .leftJoinAndSelect('application.status', 'status')
       .leftJoinAndSelect('application.user', 'user')
       .leftJoinAndSelect('user.team', 'team')
+      .leftJoinAndSelect('user.participantDetails', 'participantDetails')
       .leftJoinAndSelect('application.review', 'review')
 
     this.addValidFilter(query, filter);

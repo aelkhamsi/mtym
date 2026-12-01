@@ -110,9 +110,6 @@ export class ParticipantDetails {
   @Column({ type: 'varchar', nullable: true })
   fileParentalAuthorizationUrl: string;
 
-  @Column({ type: 'varchar', nullable: true })
-  filePrescriptionUrl: string;
-
   /* LEGACY FIELDS
    * Asked by the previous edition's form and no longer collected. Kept so the
    * answers already stored are not lost; nothing writes them anymore. */

@@ -9,6 +9,7 @@ import { AdminOption } from "../components/table/columns"
 import { ProfileSkeleton } from "@mdm/ui"
 import ApplicationPanel from "./layout/ApplicationPanel"
 import TeamPanel from "./layout/TeamPanel"
+import ParticipantDetailsPanel from "./layout/ParticipantDetailsPanel"
 
 export default function ApplicationDetailsClient({
   id,
@@ -55,6 +56,7 @@ function CandidateTabs({ application, team }:{ application: any, team: any }) {
         {[
           { id: "application", label: "Application" },
           { id: "team", label: "Team" },
+          { id: "participant-details", label: "Participant Details" },
         ].map((t) => (
           <button
             key={t.id}
@@ -71,9 +73,10 @@ function CandidateTabs({ application, team }:{ application: any, team: any }) {
         ))}
       </div>
 
-      {tab === "application" 
-        ? <ApplicationPanel application={application} />
-        : <TeamPanel team={team} />
+      {tab === "application" && <ApplicationPanel application={application} />}
+      {tab === "team" && <TeamPanel team={team} />}
+      {tab === "participant-details" &&
+        <ParticipantDetailsPanel participantDetails={application?.user?.participantDetails} />
       }
     </div>
   );

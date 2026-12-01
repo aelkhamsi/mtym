@@ -8,6 +8,8 @@ import {
 } from "@mdm/ui"
 import { Field } from "../application-mapper"
 import { getTeamFields } from "../team-mapper"
+import { getStatusClassname, Status } from "../../../teams/components/team-status"
+import PanelHeader from "./PanelHeader"
 
 const TeamPanel = ({
   team,
@@ -19,6 +21,15 @@ const TeamPanel = ({
   
   return (
     <Card>
+      <PanelHeader
+        status={team.status}
+        statusClassName={team.status ? getStatusClassname(team.status as Status, 'sm') : undefined}
+        dates={[
+          { label: 'Created', value: team.createdAt },
+          { label: 'Last updated', value: team.updatedAt },
+        ]}
+      />
+
       <div className="divide-y rounded-lg border">
         {teamFields.map((field, index) => (
           <TeamField key={`field_${index}`} field={field} />

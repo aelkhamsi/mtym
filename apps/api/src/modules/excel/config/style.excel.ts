@@ -118,7 +118,7 @@ export const styleParticipantDetailsSheet = (sheet) => {
   }
 
   // medical information style
-  for (let i = 5; i <= 19; i++) {
+  for (let i = 5; i <= 18; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -128,7 +128,7 @@ export const styleParticipantDetailsSheet = (sheet) => {
   }
 
   // logistics style
-  for (let i = 20; i <= 23; i++) {
+  for (let i = 19; i <= 22; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -138,7 +138,7 @@ export const styleParticipantDetailsSheet = (sheet) => {
   }
 
   // activities style
-  for (let i = 24; i <= 26; i++) {
+  for (let i = 23; i <= 25; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -148,7 +148,7 @@ export const styleParticipantDetailsSheet = (sheet) => {
   }
 
   // files style
-  for (let i = 27; i <= 30; i++) {
+  for (let i = 26; i <= 29; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
@@ -158,7 +158,7 @@ export const styleParticipantDetailsSheet = (sheet) => {
   }
 
   // status style
-  for (let i = 31; i <= 31; i++) {
+  for (let i = 30; i <= 30; i++) {
     sheet.getColumn(i).fill = {
       type: 'pattern',
       pattern: 'solid',
