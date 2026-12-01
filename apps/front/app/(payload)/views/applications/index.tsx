@@ -2,7 +2,7 @@ import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter, SetStepNav, type StepNavItem } from '@payloadcms/ui'
 import { AdminViewServerProps } from 'payload'
 import ApplicationsClient from './index.client'
-import { cookies } from 'next/headers'
+import { getAdminCookie } from '@/app/(payload)/utils/admin-cookie'
 import { getAllApplications } from '@/app/api/ApplicationApi'
 import RootProvider from '@/app/(payload)/root-provider'
 
@@ -11,7 +11,7 @@ export const ApplicationsView = async ({
 }: AdminViewServerProps) => {
   if (!initPageResult.req.user) return <p>You must be logged in to access this page.</p>
 
-  const cookie = (await cookies()).toString()
+  const cookie = await getAdminCookie()
   const applications = await (getAllApplications(cookie) as Promise<any[]>)
   const usersCollection = await initPageResult.req.payload.find({
     collection: 'users',

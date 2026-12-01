@@ -2,7 +2,7 @@ import React from 'react'
 import { DefaultTemplate } from '@payloadcms/next/templates'
 import { Gutter, SetStepNav, type StepNavItem } from '@payloadcms/ui'
 import { AdminViewServerProps } from 'payload'
-import { cookies } from 'next/headers'
+import { getAdminCookie } from '@/app/(payload)/utils/admin-cookie'
 import { getAllTeams } from '@/app/api/TeamApi'
 import { getEligibleUsersForTeamCreation } from '@/app/api/UsersApi'
 import RootProvider from '@/app/(payload)/root-provider'
@@ -13,7 +13,7 @@ export const TeamsView: React.FC<AdminViewServerProps> = async ({
 }) => {
   if (!initPageResult.req.user) return <p>You must be logged in to access this page.</p>
 
-  const cookie = (await cookies()).toString()
+  const cookie = await getAdminCookie()
   const teams = await (getAllTeams(cookie) as Promise<any[]>)
   const usersCollection = await initPageResult.req.payload.find({
     collection: 'users',

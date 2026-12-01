@@ -20,6 +20,7 @@ import {
 } from '@mdm/shared'
 import { RequiredAsterisk } from '@/app/components/forms/required-asterisk'
 import { WORKSHOPS_ENABLED } from '../config'
+import { finalistName, useFinalists } from '../../hooks/use-finalists'
 
 const EMPTY = '—'
 
@@ -56,6 +57,7 @@ export const ValidationStep = ({
   delta: number
 }) => {
   const values = form.getValues()
+  const { finalists } = useFinalists()
   const fileStatus = (key: string) =>
     values?.[key]?.length || values?.[`${key}Url`] ? '✅ Fichier ajouté' : EMPTY
 
@@ -103,7 +105,7 @@ export const ValidationStep = ({
             <RecapRow label="Heure d'arrivée prévue" value={values.estimatedArrivalTime} />
           }
           <RecapRow label='Navette retour' value={labelOf(yesNoLabelMap, values.needArrivalShuttle)} />
-          <RecapRow label='Préférence de colocataire' value={values.roommatePreference} />
+          <RecapRow label='Préférence de colocataire' value={finalistName(finalists, values.roommatePreference) ?? values.roommatePreference} />
         </RecapSection>
 
         <RecapSection title='Activités'>

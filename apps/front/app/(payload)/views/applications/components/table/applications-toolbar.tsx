@@ -24,9 +24,10 @@ export function ApplicationsToolbar<TData>({
   currentAdminId,
 }: ApplicationsToolbarProps<TData>) {
   const isFiltered = table.getState().columnFilters.length > 0
-  const onExportData = async () => {
+  /* Downloads one of the API's Excel exports (GET /excel/<resource>) */
+  const exportExcel = async (resource: 'applications' | 'participant-details') => {
     fetch(
-      `${process.env.NEXT_PUBLIC_API_ENDPOINT}/excel/applications`,
+      `${process.env.NEXT_PUBLIC_API_ENDPOINT}/excel/${resource}`,
       {
         method: "GET",
         credentials: "include",
@@ -37,7 +38,7 @@ export function ApplicationsToolbar<TData>({
       const url = window.URL.createObjectURL(blob);
       const link = document?.createElement('a');
       link.href = url;
-      link.setAttribute('download', 'applications.xlsx');
+      link.setAttribute('download', `${resource}.xlsx`);
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -118,16 +119,25 @@ export function ApplicationsToolbar<TData>({
       </div>
 
       <div className="flex space-x-4">
-        {/* export applications excel */}
+        {/* excel exports */}
         <Button
           variant="outline"
           size="sm"
           className="ml-auto hidden h-8 lg:flex"
-          onClick={onExportData}
+          onClick={() => exportExcel('applications')}
         >
           <FileTextIcon className="mr-2 h-4 w-4" />
+          Export Applications
+        </Button>
 
-          Export data
+        <Button
+          variant="outline"
+          size="sm"
+          className="hidden h-8 lg:flex"
+          onClick={() => exportExcel('participant-details')}
+        >
+          <FileTextIcon className="mr-2 h-4 w-4" />
+          Export Participant Details
         </Button>
 
         <ApplicationsViewOptions table={table} />

@@ -4,7 +4,7 @@ import { Gutter, SetStepNav, type StepNavItem } from '@payloadcms/ui'
 import { AdminViewServerProps } from 'payload'
 import ApplicationDetailsClient from './index.client'
 import { getApplicationById } from '@/app/api/ApplicationApi'
-import { cookies } from 'next/headers'
+import { getAdminCookie } from '@/app/(payload)/utils/admin-cookie'
 import RootProvider from '@/app/(payload)/root-provider'
 
 export const ApplicationDetailsView: React.FC<AdminViewServerProps> = async ({
@@ -12,9 +12,14 @@ export const ApplicationDetailsView: React.FC<AdminViewServerProps> = async ({
 }) => {
   if (!initPageResult.req.user) return <p>You must be logged in to access this page.</p>
   
-  const cookie = (await cookies()).toString()
+  const cookie = await getAdminCookie()
   const applicationId = params?.segments?.[1] ?? 0
-  const application = await (getApplicationById(+applicationId, cookie) as Promise<any[]>)
+  const application = await (getApplicationById(+applicationId, cookie) as Promise<any>)
+    .catch(() => null)
+  const loadError = application?.id
+    ? undefined
+    : `Could not load application #${applicationId}` +
+      (application?.statusCode ? ` (HTTP ${application.statusCode}${application?.message ? `: ${application.message}` : ''})` : '')
   const usersCollection = await initPageResult.req.payload.find({
     collection: 'users',
     pagination: false,
@@ -40,8 +45,8 @@ export const ApplicationDetailsView: React.FC<AdminViewServerProps> = async ({
   >
     {/* <SetStepNav nav={steps} /> */}
     <Gutter>
-      <RootProvider applications={[application]}>
-        <ApplicationDetailsClient id={id} admins={admins} />
+      <RootProvider applications={loadError ? [] : [application]}>
+        <ApplicationDetailsClient id={id} admins={admins} loadError={loadError} />
       </RootProvider>
     </Gutter>
   </DefaultTemplate>

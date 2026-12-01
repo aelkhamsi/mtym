@@ -14,9 +14,11 @@ import ParticipantDetailsPanel from "./layout/ParticipantDetailsPanel"
 export default function ApplicationDetailsClient({
   id,
   admins,
+  loadError,
 }:{
   id: string|undefined,
   admins: AdminOption[],
+  loadError?: string,
 }) {
   const applications = useAtomValue(applicationsAtom)
   const [application, setApplication] = useState<any>(undefined);
@@ -27,6 +29,15 @@ export default function ApplicationDetailsClient({
     const searchResult = applications.find((application: any) => application?.id === +id)
     setApplication(searchResult)
   }, [id, applications])
+
+  if (loadError) {
+    return (
+      <div className="rounded-md border border-red-300 bg-red-50 p-6 text-red-800">
+        <p className="font-semibold">{loadError}</p>
+        <p className="mt-2 text-sm">Reload the page. If it persists, log out of any participant session on this browser and try again.</p>
+      </div>
+    )
+  }
 
   if (!application) {
     return <ProfileSkeleton />

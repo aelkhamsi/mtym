@@ -112,7 +112,14 @@ export class ExcelService {
     // rows
     const rows = [];
     const result = await this.participantDetailsService.findAll();
-    const participantDetails = participantDetailsRowFactory(result, this.configService);
+    const roommateIds = result
+      .map((details) => Number(details?.roommatePreference))
+      .filter((id) => Number.isInteger(id) && id > 0);
+    const roommates = await this.usersService.findNamesByIds([...new Set(roommateIds)]);
+    const roommateNames = new Map(
+      roommates.map((user) => [String(user.id), `${user.firstName} ${user.lastName}`]),
+    );
+    const participantDetails = participantDetailsRowFactory(result, this.configService, roommateNames);
     participantDetails.forEach((details: any) => {
       rows.push(Object.values(details));
     });

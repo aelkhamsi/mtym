@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from '../dto/create-user.dto';
 import { UpdateUserDto } from '../dto/update-user.dto';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { User } from '../entities/user.entity';
 import { InjectRepository } from '@nestjs/typeorm';
 import { hashPassword } from 'src/utils/bcrypt';
@@ -37,13 +37,6 @@ export class UserService {
     });
   }
 
-  /**
-   * Candidates for an admin-created team: their application must be VALIDATED,
-   * and they must either belong to a team that is still INCOMPLETE (so pulling
-   * them into a new team does not disturb one that is already finalized) or be
-   * a free agent (validated, but pulled out of their previous team on purpose
-   * to be reassigned).
-   */
   findEligibleForTeamCreation() {
     return this.userRepository
       .createQueryBuilder('user')
@@ -59,6 +52,28 @@ export class UserService {
         { teamStatus: TeamStatus.INCOMPLETE },
       )
       .getMany();
+  }
+
+  findFinalists() {
+    return this.userRepository
+      .createQueryBuilder('user')
+      .innerJoin('user.application', 'application')
+      .innerJoin('application.status', 'status')
+      .innerJoin('user.team', 'team')
+      .select(['user.id', 'user.firstName', 'user.lastName'])
+      .where('status.status = :status', { status: 'FINALIST' })
+      .andWhere('team.status = :teamStatus', { teamStatus: TeamStatus.FINALIST })
+      .orderBy('user.firstName', 'ASC')
+      .addOrderBy('user.lastName', 'ASC')
+      .getMany();
+  }
+
+  findNamesByIds(ids: number[]) {
+    if (!ids.length) return Promise.resolve([] as User[]);
+    return this.userRepository.find({
+      select: { id: true, firstName: true, lastName: true },
+      where: { id: In(ids) },
+    });
   }
 
   setFreeAgent(id: number, isFreeAgent: boolean) {

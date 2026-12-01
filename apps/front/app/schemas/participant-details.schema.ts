@@ -55,7 +55,7 @@ export const participantDetailsSchema: ZodSchema = z.object({
     .regex(/^\d{2}:\d{2}$/, { message: 'Entrez une heure' })
     .refine(time => time < '15:00', { message: "L'arrivée doit avoir lieu avant 15h." }),
   needArrivalShuttle: yesNo,
-  roommatePreference: z.string().max(100, { message: "Maximum 100 caractères" }).optional(),
+  roommatePreference: z.string().optional(), // user id of the chosen finalist
 
   /* Step 3: Activities */
   haveTalent: yesNo,

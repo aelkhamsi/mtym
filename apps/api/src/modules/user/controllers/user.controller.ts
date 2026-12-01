@@ -44,6 +44,18 @@ export class UserController {
     return users.map((user) => new SerializedUser(user));
   }
 
+  /* Roommate picker of the participant details form: the other national
+   * tournament finalists, names only. Must stay above the ':id' route. */
+  @UseGuards(UserGuard)
+  @Get('finalists')
+  @HttpCode(200)
+  async findFinalists(@Req() req) {
+    const users = await this.userService.findFinalists();
+    return users
+      .filter((user) => user.id !== req.user.id)
+      .map(({ id, firstName, lastName }) => ({ id, firstName, lastName }));
+  }
+
   @UseGuards(AuthGuard)
   @Get(':id')
   @HttpCode(200)

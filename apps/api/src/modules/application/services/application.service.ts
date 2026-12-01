@@ -64,7 +64,7 @@ export class ApplicationService {
     return query.orderBy('application.id', 'ASC').getMany();
   }
 
-  findOneById(id: number, filter?: string) {
+  async findOneById(id: number, filter?: string) {
     const query = this.applicationRepository
       .createQueryBuilder('application')
       .where('application.id = :id', { id })
@@ -75,7 +75,18 @@ export class ApplicationService {
       .leftJoinAndSelect('application.review', 'review')
 
     this.addValidFilter(query, filter);
-    return query.getOne();
+    const application = await query.getOne();
+
+    /* roommatePreference holds the chosen roommate's user id: attach their
+     * name so the admin view can display it. */
+    const details = application?.user?.participantDetails;
+    const roommateId = Number(details?.roommatePreference);
+    if (details && Number.isInteger(roommateId) && roommateId > 0) {
+      const [roommate] = await this.userService.findNamesByIds([roommateId]);
+      (details as any).roommate = roommate ?? null;
+    }
+
+    return application;
   }
 
   findOneByUserId(userId: number) {

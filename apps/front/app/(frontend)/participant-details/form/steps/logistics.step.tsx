@@ -15,6 +15,8 @@ import {
 import { RequiredAsterisk } from '@/app/components/forms/required-asterisk'
 import { departureShuttleOptions } from '@mdm/shared'
 import { RadioField } from '../components/radio-field'
+import { RoommateChoiceField } from '../components/roommate-choice.field'
+import { useFinalists } from '../../hooks/use-finalists'
 
 export const LogisticsStep = ({
   form,
@@ -24,6 +26,7 @@ export const LogisticsStep = ({
   delta: number
 }) => {
   const comesByOwnMeans = form.watch('needDepartureShuttle') === 'no'
+  const { finalists, loading: loadingFinalists } = useFinalists()
 
   return (
     <motion.div
@@ -43,7 +46,8 @@ export const LogisticsStep = ({
 
       <ul className='list-disc pl-5 text-gray-600 font-light text-sm mb-2 space-y-1'>
         <li>
-          <span className='font-semibold'>Navettes aller :</span> deux navettes partiront de la gare de Meknès vers l&apos;Université Al Akhawayn le <span className='font-semibold'>jeudi 24 décembre 2026</span>, l&apos;une à <span className='font-semibold'>10h</span> et l&apos;autre à <span className='font-semibold'>12h30</span>.
+          <span className='font-semibold'>Navettes aller :</span> deux navettes partiront de la gare de Meknès vers l&apos;Université Al Akhawayn le <span className='font-semibold'>jeudi 24 décembre 2026</span>, l&apos;une à <span className='font-semibold'>10h</span> et l&apos;autre à <span className='font-semibold'>12h30</span>.<br/>
+          ⚠️ Si le nombre d&apos;inscrits à l&apos;une des deux navettes est trop faible, celle-ci sera annulée et une seule navette sera maintenue. Les participants concernés en seront informés.
         </li>
         <li>
           <span className='font-semibold'>Navette retour :</span> de l&apos;Université Al Akhawayn vers la gare de Meknès, le <span className='font-semibold'>dimanche 27 décembre 2026</span>. Les horaires seront communiqués ultérieurement.
@@ -98,19 +102,13 @@ export const LogisticsStep = ({
       <Separator className='mt-2 mb-6 bg-[#0284C7]'/>
 
       <div className='grid grid-cols-1 md:grid-cols-2 gap-4 justify-between my-6'>
-        <FormField
-          control={form.control}
+        <RoommateChoiceField
+          form={form}
           name="roommatePreference"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Avec quel(le) participant(e) souhaiteriez-vous partager votre chambre ?</FormLabel>
-              <FormDescription>Nom et prénom du participant concerné.</FormDescription>
-              <FormControl>
-                <Input placeholder="Nom et prénom" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          label="Avec quel(le) participant(e) souhaiteriez-vous partager votre chambre ?"
+          description="Seuls les participants qualifiés pour le tournoi national apparaissent dans la liste."
+          finalists={finalists}
+          loading={loadingFinalists}
         />
       </div>
 

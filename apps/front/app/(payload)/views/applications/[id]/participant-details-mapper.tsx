@@ -75,7 +75,12 @@ export function getParticipantDetailsSections(
       { label: "Departure Shuttle", value: labelOf(departureShuttleLabelMap, details.needDepartureShuttle) },
       { label: "Estimated Arrival Time", value: valueOf(details.estimatedArrivalTime) },
       { label: "Return Shuttle", value: labelOf(yesNoLabelMap, details.needArrivalShuttle) },
-      { label: "Roommate Preference", value: valueOf(details.roommatePreference) },
+      {
+        label: "Roommate Preference",
+        value: details.roommate
+          ? `${details.roommate.firstName} ${details.roommate.lastName} (#${details.roommate.id})`
+          : valueOf(details.roommatePreference),
+      },
     ],
 
     activities: [

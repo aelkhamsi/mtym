@@ -97,7 +97,11 @@ export const applicationsRowFactory = (
   });
 };
 
-export const participantDetailsRowFactory = (participantDetails: any[], configService) => {
+export const participantDetailsRowFactory = (
+  participantDetails: any[],
+  configService,
+  roommateNames: Map<string, string>,
+) => {
   const endpoint = configService.get('s3.endpoint');
   const bucketName = configService.get('s3.name');
   const fileLink = (key?: string) => ({
@@ -131,7 +135,7 @@ export const participantDetailsRowFactory = (participantDetails: any[], configSe
     needDepartureShuttle: departureShuttleLabelMap[details?.needDepartureShuttle] ?? details?.needDepartureShuttle,
     estimatedArrivalTime: details?.estimatedArrivalTime,
     needArrivalShuttle: details?.needArrivalShuttle,
-    roommatePreference: details?.roommatePreference,
+    roommatePreference: roommateNames.get(details?.roommatePreference) ?? details?.roommatePreference,
 
     haveTalent: details?.haveTalent,
     talentDescription: details?.talentDescription,
