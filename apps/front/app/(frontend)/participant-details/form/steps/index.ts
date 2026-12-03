@@ -1,4 +1,5 @@
 import { WORKSHOPS_ENABLED } from "../config"
+import { participantDetailsSchema } from "@/app/schemas/participant-details.schema"
 
 type Step = {
   id: string,
@@ -64,8 +65,6 @@ export const steps: Step[] = [
     id: 'Step 4',
     name: 'Uploads',
     getValidationFields: (formState) => {
-      /* A file uploaded in an earlier session only exists as its URL, so it
-       * is not required again unless the participant replaces it. */
       const isFileUploaded = (key: string) => !!formState?.[`${key}Url`]
 
       return ['filePhoto', 'fileIdentityDocument', 'fileCodeOfConduct', 'fileParentalAuthorization']
@@ -79,6 +78,16 @@ export const steps: Step[] = [
   }
 ];
 
+export const countCompletedSteps = (values: any) => {
+  const result = participantDetailsSchema.safeParse(values)
+  const invalidFields = new Set(
+    result.success ? [] : result.error.issues.map((issue) => String(issue.path[0]))
+  )
+
+  return steps.filter((step) =>
+    step.getValidationFields(values).every((field) => !invalidFields.has(field))
+  ).length
+}
 
 export { MedicalInformationStep } from "./medical-information.step"
 export { LogisticsStep } from "./logistics.step"

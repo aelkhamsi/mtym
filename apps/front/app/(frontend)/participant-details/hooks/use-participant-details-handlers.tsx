@@ -7,6 +7,7 @@ import { useFileUpload } from './use-file-upload';
 import { UseFormReturn } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
 import { postParticipantDetails, putParticipantDetails } from '@/app/api/ParticipantDetailsApi';
+import { countCompletedSteps, steps } from '../form/steps';
 
 export const useParticipantDetailsHandlers = (
   user: User|undefined
@@ -34,9 +35,10 @@ export const useParticipantDetailsHandlers = (
     setIsFormLoading(true);
 
     try {
-      const participantDetailsResponse = await postParticipantDetails(
-        excludeFileFields(stringifyFormData(formData))
-      ) as any;
+      const participantDetailsResponse = await postParticipantDetails({
+        ...excludeFileFields(stringifyFormData(formData)),
+        completedSteps: steps.length,
+      }) as any;
 
       if (participantDetailsResponse?.statusCode !== 200) {
         throw new Error(participantDetailsResponse?.message ?? 'Post of participant details failed')
@@ -72,9 +74,10 @@ export const useParticipantDetailsHandlers = (
     const participantDetails = form.watch()
 
     try {
-      const participantDetailsResponse = await postParticipantDetails(
-        excludeFileFields(stringifyFormData(participantDetails))
-      ) as any;
+      const participantDetailsResponse = await postParticipantDetails({
+        ...excludeFileFields(stringifyFormData(participantDetails)),
+        completedSteps: countCompletedSteps(participantDetails),
+      }) as any;
 
       if (participantDetailsResponse?.statusCode !== 200) {
         throw new Error(participantDetailsResponse?.message ?? 'Post of participant details failed')

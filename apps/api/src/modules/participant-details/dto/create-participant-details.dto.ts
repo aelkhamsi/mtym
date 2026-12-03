@@ -1,4 +1,4 @@
-import { IsOptional, IsString } from 'class-validator';
+import { IsInt, IsOptional, IsString, Max, Min } from 'class-validator';
 
 export class CreateParticipantDetailsDto {
   /* Step 1: Medical information */
@@ -104,4 +104,10 @@ export class CreateParticipantDetailsDto {
   @IsString()
   @IsOptional()
   fileParentalAuthorizationUrl: string;
+
+  @IsInt()
+  @Min(0)
+  @Max(5)
+  @IsOptional()
+  completedSteps: number;
 }

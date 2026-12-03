@@ -32,6 +32,7 @@ export * from './components/badge'
 export * from './components/table'
 export * from './components/carousel'
 export * from './components/alert-dialog'
+export * from './components/step-progress'
 export * from 'date-fns'
 export * from '@radix-ui/react-icons'
 

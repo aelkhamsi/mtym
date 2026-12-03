@@ -19,6 +19,9 @@ export class ParticipantDetails {
   @Column({ default: ParticipantDetailsStatus.DRAFTED })
   status: ParticipantDetailsStatus;
 
+  @Column({ type: 'int', default: 0 })
+  completedSteps: number;
+
   /* FORM FIELDS */
 
   /* Step 1: Medical information */

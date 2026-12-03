@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge, Button, Separator } from "@mdm/ui"
+import { Badge, Button, Separator, StepProgress } from "@mdm/ui"
 import { useAtomValue } from "jotai";
 import { participantDetailsAtom } from "@/app/store/participantDetailsAtom";
 import {
@@ -15,6 +15,7 @@ import { formatDate } from "@mdm/utils";
 import { useRouter } from "next/navigation";
 import { applicationAtom } from "@/app/store/applicationAtom";
 import { teamAtom } from "@/app/store/teamAtom";
+import { steps } from "@/app/(frontend)/participant-details/form/steps";
 
 const getBadgeClassname = (status: string) => {
   switch(status) {
@@ -62,6 +63,13 @@ export default function NationalTournamentPage() {
               <div className="text-sm"><span className="font-bold">Date de soumission</span>: {formatDate(participantDetails?.createdAt)}</div>
               <div className="text-sm"><span className="font-bold">Date de sauvegarde</span>: {formatDate(participantDetails?.updatedAt)}</div>
               <div className="text-sm"><span className="font-bold">Status</span>: <Badge className={`px-4 ${getBadgeClassname(participantDetails?.status)}`}>{participantDetails?.status}</Badge></div>
+              <StepProgress
+                className="mt-4 max-w-md"
+                label="Étapes complétées"
+                value={participantDetails?.status === 'COMPLETE' ? steps.length : (participantDetails?.completedSteps ?? 0)}
+                max={steps.length}
+                indicatorClassName={participantDetails?.status === 'COMPLETE' ? 'bg-[#006644]' : undefined}
+              />
             </>
           }
         </CardContent>
