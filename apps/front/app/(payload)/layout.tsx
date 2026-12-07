@@ -1,6 +1,5 @@
-import '../(frontend)/globals.css'
+import "@mdm/ui/theme.css";
 import './globals.css'
-import "@mdm/ui/globals.css";
 import config from '@payload-config'
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts'
 import '@payloadcms/next/css'

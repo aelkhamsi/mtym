@@ -1,10 +1,25 @@
+@layer payload-default {
+  @layer tailwind-base {
+    @tailwind base;
+  }
+}
+
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
 
 :root {
   --nav-width: 180px;
   
   .gutter--left,
   .gutter--right {
-    --gutter-h: 24px; /* default is usually larger, e.g. base(3)+ */
+    --gutter-h: 24px;
   }
 }
 
