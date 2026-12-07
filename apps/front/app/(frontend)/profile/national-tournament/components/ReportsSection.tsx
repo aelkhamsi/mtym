@@ -28,6 +28,8 @@ import FilePreviewButton from "@/app/(payload)/views/components/file/file-previe
 
 type NationalReportType = TeamReport["reportType"]
 
+const ACTION_BUTTON_WIDTH = "w-48"
+
 export const nationalReports: Record<NationalReportKind, {
   reportType: NationalReportType
   title: string
@@ -89,7 +91,7 @@ const ReportRow = ({
       <div className="font-medium">{label}</div>
 
       {report
-        ? <FilePreviewButton filename={report.fileUrl} />
+        ? <FilePreviewButton filename={report.fileUrl} className='w-48' />
         : <span className="text-sm text-red-500">Pas encore déposé</span>
       }
     </div>
@@ -116,7 +118,7 @@ const ReportRow = ({
             {selectedFile?.name ?? (report ? "✅ Votre fichier a été envoyé!" : "Pas de fichier")}
           </div>
         </label>
-        <Button type="button" className="shrink-0" disabled={isDisabled} onClick={onSubmit}>
+        <Button type="button" className='shrink-0 w-48' disabled={isDisabled || !selectedFile} onClick={onSubmit}>
           {isUploading
             ? <LoadingDots color="#808080" />
             : "Envoyer le fichier"

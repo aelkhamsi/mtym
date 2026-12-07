@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Button } from "@mdm/ui";
 import { Link1Icon } from "@radix-ui/react-icons";
 import { getSignedPreviewURL } from "@/app/api/MediaApi";
+import { cn } from "@mdm/utils";
 
 const EXTENSION_TO_MIME: Record<string, string> = {
   png: 'image/png',
@@ -61,8 +62,10 @@ const getMimeTypeFromFilename = (filename: string): string => {
 
 const FilePreviewButton = ({
   filename,
+  className,
 }:{
   filename: string,
+  className?: string,
 }) => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -95,7 +98,7 @@ const FilePreviewButton = ({
     <>
       <Button
         variant="outline"
-        className="border-foreground bg-background text-foreground"
+        className={cn("border-foreground bg-background text-foreground", className)}
         onClick={onPreview}
         disabled={isLoading}
       >
