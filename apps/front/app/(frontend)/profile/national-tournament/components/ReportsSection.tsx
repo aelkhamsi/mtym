@@ -43,13 +43,13 @@ export const nationalReports: Record<NationalReportKind, {
   'synthesis-notes': {
     reportType: 'NATIONAL_SYNTHESIS',
     title: 'Notes de synthèse',
-    description: 'Déposez la note de synthèse de chaque journée au format PDF.',
+    description: 'Déposez la note de synthèse présentant votre analyse et votre compréhension de la solution proposée par l’équipe défenseuse du problème que vous aurez opposé.',
     slots: [1, 2].map((slot) => ({ slot, label: `Note de synthèse Jour ${slot}` })),
   },
   'presentations': {
     reportType: 'NATIONAL_PRESENTATION',
     title: 'Présentations orales',
-    description: 'Déposez le support de présentation de chaque journée au format PDF.',
+    description: 'Déposez, au format PDF, le support de présentation du problème que vous défendrez, en veillant à fournir un document distinct pour chaque journée.',
     slots: [1, 2].map((slot) => ({ slot, label: `Présentation Jour ${slot}` })),
   },
 }
