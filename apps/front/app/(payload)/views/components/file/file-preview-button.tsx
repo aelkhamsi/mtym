@@ -63,9 +63,11 @@ const getMimeTypeFromFilename = (filename: string): string => {
 const FilePreviewButton = ({
   filename,
   className,
+  label = 'Consulter le fichier',
 }:{
   filename: string,
   className?: string,
+  label?: string,
 }) => {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [isPreviewOpen, setIsPreviewOpen] = useState(false);
@@ -102,7 +104,7 @@ const FilePreviewButton = ({
         onClick={onPreview}
         disabled={isLoading}
       >
-        Consulter le fichier <Link1Icon className="ml-1"/>
+        {label} <Link1Icon className="ml-1"/>
       </Button>
 
       {error && <p className="text-sm text-red-500">{error}</p>}
