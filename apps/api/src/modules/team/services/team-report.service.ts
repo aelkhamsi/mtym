@@ -13,7 +13,7 @@ import { Repository } from 'typeorm';
 import { randomBytes } from 'crypto';
 import { MediaService } from 'src/modules/media/services/media.service';
 import { Team, TeamStatus } from '../entities/team.entity';
-import { TeamReport, TeamReportType } from '../entities/team-report.entity';
+import { TeamReport, TeamReportType, getNationalReportConfig } from '../entities/team-report.entity';
 import { DecisionEnum } from '../entities/team-review.entity';
 
 @Injectable()
@@ -41,7 +41,11 @@ export class TeamReportService {
     if (team.leader?.id !== userId) {
       throw new ForbiddenException('Only the team leader can upload reports');
     }
-    if (reportType === TeamReportType.FINAL) {
+    if (getNationalReportConfig(reportType)) {
+      if (team.status !== TeamStatus.FINALIST) {
+        throw new ForbiddenException('National tournament reports are only available for finalist teams');
+      }
+    } else if (reportType === TeamReportType.FINAL) {
       if (team.review?.intermediateReportDecision !== DecisionEnum.PASS) {
         throw new ForbiddenException('Final reports are not available for this team');
       }
@@ -62,7 +66,15 @@ export class TeamReportService {
     reportType: TeamReportType,
     problemNumber: number,
   ) {
-    return `reports/${team.quadrigram}/${reportType.toLowerCase()}/problem_${problemNumber}_`;
+    const slotName = getNationalReportConfig(reportType)?.slotName ?? 'problem';
+    return `reports/${team.quadrigram}/${reportType.toLowerCase()}/${slotName}_${problemNumber}_`;
+  }
+
+  private assertValidSlot(reportType: TeamReportType, problemNumber: number) {
+    const max = getNationalReportConfig(reportType)?.slots ?? MTYM_PROBLEM_COUNT;
+    if (!Number.isInteger(problemNumber) || problemNumber < 1 || problemNumber > max) {
+      throw new BadRequestException('Invalid problem number');
+    }
   }
 
   async getReportUploadUrl(
@@ -74,9 +86,7 @@ export class TeamReportService {
     reportType: TeamReportType,
   ) {
     const team = await this.getEligibleTeam(teamId, userId, reportType);
-    if (problemNumber < 1 || problemNumber > MTYM_PROBLEM_COUNT) {
-      throw new BadRequestException('Invalid problem number');
-    }
+    this.assertValidSlot(reportType, problemNumber);
 
     const suffix = randomBytes(6).toString('hex');
     const fileUrl = `${this.reportFilePrefix(team, reportType, problemNumber)}${suffix}.pdf`;
@@ -103,9 +113,7 @@ export class TeamReportService {
     reportType: TeamReportType,
   ) {
     const team = await this.getEligibleTeam(teamId, userId, reportType);
-    if (problemNumber < 1 || problemNumber > MTYM_PROBLEM_COUNT) {
-      throw new BadRequestException('Invalid problem number');
-    }
+    this.assertValidSlot(reportType, problemNumber);
     const expectedPath = this.reportFilePrefix(team, reportType, problemNumber);
     if (!fileUrl.startsWith(expectedPath) || !fileUrl.endsWith('.pdf')) {
       throw new BadRequestException('Invalid report file');

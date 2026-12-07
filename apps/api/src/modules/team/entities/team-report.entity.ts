@@ -13,8 +13,27 @@ import { Team } from './team.entity';
 export enum TeamReportType {
   INTERMEDIATE = 'INTERMEDIATE',
   FINAL = 'FINAL',
-  PRESENTATION = 'PRESENTATION'
+  PRESENTATION = 'PRESENTATION',
+  NATIONAL_FINAL = 'NATIONAL_FINAL',
+  NATIONAL_SYNTHESIS = 'NATIONAL_SYNTHESIS',
+  NATIONAL_PRESENTATION = 'NATIONAL_PRESENTATION',
 }
+
+export const nationalReportTypes = {
+  'final-work': { type: TeamReportType.NATIONAL_FINAL, slots: 4, slotName: 'problem' },
+  'synthesis-notes': { type: TeamReportType.NATIONAL_SYNTHESIS, slots: 2, slotName: 'day' },
+  'presentations': { type: TeamReportType.NATIONAL_PRESENTATION, slots: 2, slotName: 'day' },
+} as const;
+
+export type NationalReportKind = keyof typeof nationalReportTypes;
+
+const nationalReportByType = Object.values(nationalReportTypes).reduce(
+  (acc, config) => ({ ...acc, [config.type]: config }),
+  {} as Record<string, (typeof nationalReportTypes)[NationalReportKind]>,
+);
+
+export const getNationalReportConfig = (reportType: TeamReportType) =>
+  nationalReportByType[reportType];
 
 @Entity({ name: 'team_reports' })
 @Unique('UQ_team_reports_team_type_problem', [

@@ -129,3 +129,11 @@ export const updateTeamStatuses = () => {
   const url = '/teams/update-statuses';
   return ApiMethods.post(url);
 }
+
+export type NationalReportKind = 'final-work' | 'synthesis-notes' | 'presentations'
+
+export const getNationalReportUploadUrl = (teamId: number, kind: NationalReportKind, slot: number, size: number, checksum: string) =>
+  ApiMethods.post(`/teams/${teamId}/national-reports/${kind}/${slot}/signed-url`, { body: { size, checksum } });
+
+export const updateNationalReport = (teamId: number, kind: NationalReportKind, slot: number, fileUrl: string) =>
+  ApiMethods.put(`/teams/${teamId}/national-reports/${kind}/${slot}`, { body: { fileUrl } });
