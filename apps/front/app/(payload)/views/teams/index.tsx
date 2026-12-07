@@ -42,7 +42,7 @@ export const TeamsView: React.FC<AdminViewServerProps> = async ({
     searchParams={searchParams}
   >
     <SetStepNav nav={steps} />
-    <Gutter>
+    <Gutter className="mdm-view">
       <RootProvider teams={teams}>
         <TeamsClient
           admins={admins}

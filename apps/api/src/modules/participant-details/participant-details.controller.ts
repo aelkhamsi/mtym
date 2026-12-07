@@ -1,10 +1,12 @@
-import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode, ParseIntPipe, Put, Req, ForbiddenException } from '@nestjs/common';
+import { Controller, Get, Post, Body, Patch, Param, Delete, UseGuards, HttpCode, ParseIntPipe, Put, Req, ForbiddenException, NotFoundException } from '@nestjs/common';
 import { ParticipantDetailsService } from './participant-details.service';
 import { CreateParticipantDetailsDto } from './dto/create-participant-details.dto';
 import { UpdateParticipantDetailsDto } from './dto/update-participant-details.dto';
 import { UserService } from '../user/services/user.service';
 import { AdminGuard } from 'src/modules/auth/guards/admin.guard';
 import { AuthGuard } from 'src/modules/auth/guards/auth.guard';
+import { ParticipantDetailsStatus } from './entities/participant-details.entity';
+import { UpdateParticipantDetailsStatusDto } from './dto/update-participant-details-status.dto';
 
 @Controller('mtym-api/participant-details')
 export class ParticipantDetailsController {
@@ -43,6 +45,37 @@ export class ParticipantDetailsController {
   @Get()
   findAll() {
     return this.participantDetailsService.findAll();
+  }
+
+  @UseGuards(AdminGuard)
+  @Get('finalists')
+  async findFinalists() {
+    const users = await this.userService.findFinalistsWithParticipantDetails();
+
+    return users.map(({ id, firstName, lastName, email, application, participantDetails }) => ({
+      id: participantDetails?.id ?? null,
+      status: participantDetails?.status ?? ParticipantDetailsStatus.NOT_STARTED,
+      completedSteps: participantDetails?.completedSteps ?? 0,
+      updatedAt: participantDetails?.updatedAt ?? null,
+      review: participantDetails?.review ?? null,
+      applicationId: application?.id ?? null,
+      user: { id, firstName, lastName, email },
+    }));
+  }
+
+  @UseGuards(AdminGuard)
+  @Put(':id/status')
+  @HttpCode(200)
+  async updateStatus(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() { status }: UpdateParticipantDetailsStatusDto,
+  ) {
+    const update = await this.participantDetailsService.updateStatus(id, status);
+    if (!update.affected) {
+      throw new NotFoundException('Participant details do not exist');
+    }
+
+    return { id, status, statusCode: 200 };
   }
 
   @UseGuards(AdminGuard)

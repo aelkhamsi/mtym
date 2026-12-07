@@ -54,17 +54,41 @@ export class UserService {
       .getMany();
   }
 
-  findFinalists() {
+  private finalistsQuery() {
     return this.userRepository
       .createQueryBuilder('user')
       .innerJoin('user.application', 'application')
       .innerJoin('application.status', 'status')
       .innerJoin('user.team', 'team')
-      .select(['user.id', 'user.firstName', 'user.lastName'])
       .where('status.status = :status', { status: 'FINALIST' })
       .andWhere('team.status = :teamStatus', { teamStatus: TeamStatus.FINALIST })
       .orderBy('user.firstName', 'ASC')
-      .addOrderBy('user.lastName', 'ASC')
+      .addOrderBy('user.lastName', 'ASC');
+  }
+
+  findFinalists() {
+    return this.finalistsQuery()
+      .select(['user.id', 'user.firstName', 'user.lastName'])
+      .getMany();
+  }
+
+  findFinalistsWithParticipantDetails() {
+    return this.finalistsQuery()
+      .leftJoin('user.participantDetails', 'participantDetails')
+      .leftJoin('participantDetails.review', 'review')
+      .select([
+        'user.id',
+        'user.firstName',
+        'user.lastName',
+        'user.email',
+        'application.id',
+        'participantDetails.id',
+        'participantDetails.status',
+        'participantDetails.completedSteps',
+        'participantDetails.updatedAt',
+        'review.id',
+        'review.reviewerId',
+      ])
       .getMany();
   }
 

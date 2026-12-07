@@ -157,7 +157,7 @@ const ReviewForm = ({
       <Form {...form}>
         <form id="form-application-review" onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 mt-8">
 
-          <h1 className="px-4 bg-[#F6A806] rounded-md">Application</h1>
+          <h1 className="px-4 py-2 bg-[#F6A806] rounded-md">Application</h1>
           
           <ReviewRadioGroup form={form} name="identityCheck" label="Identity" options={checklistOptions}/>
 
@@ -195,7 +195,7 @@ const ReviewForm = ({
             }}
           />
 
-          <h1 className="px-4 bg-[#F6A806] rounded-md">Qualification Phase</h1>
+          <h1 className="px-4 py-2 bg-[#F6A806] rounded-md">Qualification Phase</h1>
           
           <ReviewRadioGroup form={form} name="parentalAuthorizationCheck" label="Parental Authorization" options={parentalAuthorizationOptions} />
 

@@ -32,7 +32,7 @@ export const UsersView: React.FC<AdminViewServerProps> = async ({
     searchParams={searchParams}
   >
     <SetStepNav nav={steps} />
-    <Gutter>
+    <Gutter className="mdm-view">
       <RootProvider users={users}>
         <UsersClient />
       </RootProvider>

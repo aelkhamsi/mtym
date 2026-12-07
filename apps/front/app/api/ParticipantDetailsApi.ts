@@ -16,3 +16,20 @@ export const deleteParticipantDetails = (id: number) => {
   const url = `/participant-details/${id}`;
   return ApiMethods.delete(url);
 }
+
+export const getFinalistsParticipantDetails = (cookie?: string) => {
+  const url = '/participant-details/finalists';
+  return ApiMethods.get(url, {cookie});
+}
+
+export const putParticipantDetailsStatus = (id: number, status: 'DRAFTED' | 'COMPLETE') => {
+  const url = `/participant-details/${id}/status`;
+  const body = {status};
+  return ApiMethods.put(url, {body});
+}
+
+export const putParticipantDetailsReview = (participantDetailsId: number, partialReview: { reviewerId?: string | null }) => {
+  const url = `/participant-details/review/${participantDetailsId}`;
+  const body = {...partialReview};
+  return ApiMethods.put(url, {body});
+}
