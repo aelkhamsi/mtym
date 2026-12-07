@@ -77,6 +77,7 @@
     ".": "./src/index.ts",
     "./components": "./src/components",
     "./globals.css": "./src/globals.css",
+    "./theme.css": "./src/theme.css",
     "./postcss.config": "./postcss.config.js",
     "./tailwind.config": "./tailwind.config.ts"
   }

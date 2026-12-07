@@ -3,7 +3,7 @@ import { CreateParticipantDetailsDto } from './dto/create-participant-details.dt
 import { UpdateParticipantDetailsDto } from './dto/update-participant-details.dto';
 import { InjectRepository } from '@nestjs/typeorm';
 import { UserService } from 'src/modules/user/services/user.service';
-import { ParticipantDetails } from './entities/participant-details.entity';
+import { ParticipantDetails, ParticipantDetailsStatus } from './entities/participant-details.entity';
 import { Repository } from 'typeorm';
 
 @Injectable()
@@ -48,6 +48,10 @@ export class ParticipantDetailsService {
 
   update(id: number, updateParticipantDetailsDto: UpdateParticipantDetailsDto) {
     return this.participantDetailsRepository.update({ id }, updateParticipantDetailsDto);
+  }
+
+  updateStatus(id: number, status: ParticipantDetailsStatus) {
+    return this.participantDetailsRepository.update({ id }, { status });
   }
 
   delete(id: number) {

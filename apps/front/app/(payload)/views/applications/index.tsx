@@ -40,7 +40,7 @@ export const ApplicationsView = async ({
     searchParams={searchParams}
   >
     <SetStepNav nav={steps} />
-    <Gutter>
+    <Gutter className="mdm-view">
       <RootProvider applications={applications}>
         <ApplicationsClient
           admins={admins}

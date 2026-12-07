@@ -1,7 +1,8 @@
 import { User } from 'src/modules/user/entities/user.entity';
+import { ParticipantDetailsReview } from './participant-details-review.entity';
 import { Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm'
 
-enum ParticipantDetailsStatus {
+export enum ParticipantDetailsStatus {
   NOT_STARTED = 'NOT_STARTED',
   DRAFTED = 'DRAFTED',
   COMPLETE = 'COMPLETE',
@@ -15,6 +16,9 @@ export class ParticipantDetails {
   @OneToOne(() => User, (user) => user.participantDetails)
   @JoinColumn()
   user: User;
+
+  @OneToOne(() => ParticipantDetailsReview, (review) => review.participantDetails)
+  review: ParticipantDetailsReview;
 
   @Column({ default: ParticipantDetailsStatus.DRAFTED })
   status: ParticipantDetailsStatus;

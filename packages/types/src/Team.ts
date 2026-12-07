@@ -14,7 +14,13 @@ export type Team = {
 
 export type TeamReport = {
   id: number;
-  reportType: "INTERMEDIATE" | "FINAL";
+  reportType:
+    | "INTERMEDIATE"
+    | "FINAL"
+    | "PRESENTATION"
+    | "NATIONAL_FINAL"
+    | "NATIONAL_SYNTHESIS"
+    | "NATIONAL_PRESENTATION";
   problemNumber: number;
   fileUrl: string;
   createdAt: string;

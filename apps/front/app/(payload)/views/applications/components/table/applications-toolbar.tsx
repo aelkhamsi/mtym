@@ -10,6 +10,7 @@ import { FileTextIcon } from "@radix-ui/react-icons"
 import type { AdminOption } from "./columns"
 import { Input } from "@mdm/ui"
 import { useState } from "react"
+import { exportExcel } from "@/app/(payload)/utils/export-excel"
 import { PARENTAL_AUTH_STYLES, parentalAuthCheckOptions, ParentalAuthCheckValue } from "./parental-auth-decision"
 
 export interface ApplicationsToolbarProps<TData> {
@@ -24,27 +25,6 @@ export function ApplicationsToolbar<TData>({
   currentAdminId,
 }: ApplicationsToolbarProps<TData>) {
   const isFiltered = table.getState().columnFilters.length > 0
-  /* Downloads one of the API's Excel exports (GET /excel/<resource>) */
-  const exportExcel = async (resource: 'applications' | 'participant-details') => {
-    fetch(
-      `${process.env.NEXT_PUBLIC_API_ENDPOINT}/excel/${resource}`,
-      {
-        method: "GET",
-        credentials: "include",
-      }
-    )
-    .then(res => res.blob())
-    .then(blob => {
-      const url = window.URL.createObjectURL(blob);
-      const link = document?.createElement('a');
-      link.href = url;
-      link.setAttribute('download', `${resource}.xlsx`);
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(url);
-    });
-  }
   const [savedPageIndex, setSavedPageIndex] = useState<number | null>(null);
   const handleIdFilterChange = (value: string) => {
     const currentFilter = table.getColumn("id")?.getFilterValue() as string | undefined;
@@ -119,7 +99,7 @@ export function ApplicationsToolbar<TData>({
       </div>
 
       <div className="flex space-x-4">
-        {/* excel exports */}
+        {/* excel export */}
         <Button
           variant="outline"
           size="sm"
@@ -128,16 +108,6 @@ export function ApplicationsToolbar<TData>({
         >
           <FileTextIcon className="mr-2 h-4 w-4" />
           Export Applications
-        </Button>
-
-        <Button
-          variant="outline"
-          size="sm"
-          className="hidden h-8 lg:flex"
-          onClick={() => exportExcel('participant-details')}
-        >
-          <FileTextIcon className="mr-2 h-4 w-4" />
-          Export Participant Details
         </Button>
 
         <ApplicationsViewOptions table={table} />

@@ -95,6 +95,10 @@ export default buildConfig({
           Component: '@/app/(payload)/views/users/index.tsx',
           path: '/users'
         },
+        participantDetails: {
+          Component: '@/app/(payload)/views/participant-details/index.tsx',
+          path: '/participant-details'
+        },
       },
       beforeNavLinks: [
         {path: '@/app/(payload)/components/CustomNavLinks'}

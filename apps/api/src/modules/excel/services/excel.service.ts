@@ -5,8 +5,8 @@ import { ConfigService } from '@nestjs/config';
 import { ApplicationService } from 'src/modules/application/services/application.service';
 import { ParticipantDetailsService } from 'src/modules/participant-details/participant-details.service';
 import { UserService } from 'src/modules/user/services/user.service';
-import { applicationsColumns, participantDetailsColumns } from '../config/columns.excel';
-import { applicationsRowFactory, participantDetailsRowFactory } from '../config/rows.excel';
+import { applicationsColumns, participantDetailsSheetColumns } from '../config/columns.excel';
+import { applicationsRowFactory, participantDetailsSheetRows } from '../config/rows.excel';
 import { styleApplicationsSheet, styleParticipantDetailsSheet } from '../config/style.excel';
 
 @Injectable()
@@ -102,16 +102,17 @@ export class ExcelService {
     return names;
   }
 
-  async downloadParticipantDetails() {
+  async downloadParticipantDetails(payloadToken: string) {
     const workbook = new Workbook();
     const sheet = workbook.addWorksheet('participant-details');
 
     // colums
-    sheet.columns = participantDetailsColumns;
+    sheet.columns = participantDetailsSheetColumns;
 
     // rows
-    const rows = [];
     const result = await this.participantDetailsService.findAll();
+    const applications = await this.applicationService.findAllForExport();
+    const adminNames = await this.getPayloadAdminNames(payloadToken);
     const roommateIds = result
       .map((details) => Number(details?.roommatePreference))
       .filter((id) => Number.isInteger(id) && id > 0);
@@ -119,14 +120,12 @@ export class ExcelService {
     const roommateNames = new Map(
       roommates.map((user) => [String(user.id), `${user.firstName} ${user.lastName}`]),
     );
-    const participantDetails = participantDetailsRowFactory(result, this.configService, roommateNames);
-    participantDetails.forEach((details: any) => {
-      rows.push(Object.values(details));
-    });
-    sheet.addRows(rows);
+    sheet.addRows(
+      participantDetailsSheetRows(result, applications, this.configService, adminNames, roommateNames),
+    );
 
     // style
-    styleParticipantDetailsSheet(sheet);    
+    styleParticipantDetailsSheet(sheet);
 
     const file = await new Promise((resolve) => {
       tmp.file(

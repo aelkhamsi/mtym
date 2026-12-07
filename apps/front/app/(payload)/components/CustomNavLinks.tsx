@@ -6,8 +6,9 @@ import type { User } from '../../../payload-types'
 
 const links = [
   { label: 'Applications', href: '/admin/applications', hideFromJury: true },
+  { label: 'Participant Details', href: '/admin/participant-details', hideFromJury: true },
   { label: 'Teams', href: '/admin/teams' },
-  { label: 'Users', href: '/admin/users', hideFromJury: true }
+  { label: 'Users', href: '/admin/users', hideFromJury: true },
 ]
 
 const NavLink = ({

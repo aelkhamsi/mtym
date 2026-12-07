@@ -44,7 +44,7 @@ export const ApplicationDetailsView: React.FC<AdminViewServerProps> = async ({
     searchParams={searchParams}
   >
     {/* <SetStepNav nav={steps} /> */}
-    <Gutter>
+    <Gutter className="mdm-view">
       <RootProvider applications={loadError ? [] : [application]}>
         <ApplicationDetailsClient id={id} admins={admins} loadError={loadError} />
       </RootProvider>

@@ -1,10 +1,44 @@
+@layer payload-default, mdm-views;
+
+@layer payload-default {
+  @layer tailwind-base {
+    @tailwind base;
+  }
+}
+
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+}
+
+/* Custom views (`<Gutter className="mdm-view">`): give headings and lists
+ * Tailwind's reset back, since Payload's element rules (h1 32px, h3 20px,
+ * ul padding...) now win over it. This layer comes after `payload-default`,
+ * so it beats Payload's rules, and Tailwind utilities (unlayered) still win. */
+@layer mdm-views {
+  .mdm-view :is(h1, h2, h3, h4, h5, h6) {
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+  }
+
+  .mdm-view :is(ul, ol) {
+    padding-left: 0;
+  }
+}
+
 
 :root {
-  --nav-width: 180px;
+  --nav-width: 200px; /* fits "Participant Details" on one line */
   
   .gutter--left,
   .gutter--right {
-    --gutter-h: 24px; /* default is usually larger, e.g. base(3)+ */
+    --gutter-h: 24px;
   }
 }
 
