@@ -1,6 +1,7 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
+import { CircleCheck, CircleDashed, FileText } from "lucide-react"
 import { MTYM_REPORT_MAX_FILE_SIZE } from "@mdm/shared"
 import {
   Button,
@@ -9,10 +10,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Input,
   LoadingDots,
   toast,
 } from "@mdm/ui"
+import { cn } from "@mdm/utils"
 import type { TeamReport } from "@mdm/types"
 import { useAtom, useAtomValue } from "jotai"
 import { uploadFile } from "@/app/api/MediaApi"
@@ -61,6 +62,18 @@ export const isNationalReportMissing = (reports: TeamReport[] | undefined, kind:
   ))
 }
 
+/* Every action button has the same width so the rows line up */
+const ACTION_BUTTON_CLASSNAME = "h-9 w-28 px-3"
+
+const formatUploadDate = (date: string) => {
+  const value = new Date(date)
+  const day = value.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" })
+  const time = value.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })
+  return `Déposé le ${day} à ${time}`
+}
+
+/* One line per file: status and label on the left, actions on the right.
+ * Choosing a file only selects it; "Envoyer" uploads it and "Annuler" drops it. */
 const ReportRow = ({
   id,
   label,
@@ -83,49 +96,92 @@ const ReportRow = ({
   inputVersion: number
   isDisabled: boolean
   isUploading: boolean
-}) => (
-  <div className="space-y-3 rounded-md border p-4">
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="font-medium">{label}</div>
+}) => {
+  const inputRef = useRef<HTMLInputElement>(null)
+  const StatusIcon = report ? CircleCheck : CircleDashed
 
-      {report
-        ? <FilePreviewButton filename={report.fileUrl} />
-        : <span className="text-sm text-red-500">Pas encore déposé</span>
-      }
-    </div>
-
-    {canUpload && (
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-        <Input
-          key={inputVersion}
-          id={id}
-          type="file"
-          accept="application/pdf"
-          className="hidden"
-          disabled={isDisabled}
-          onChange={(event) => onFileChange(event.target.files?.[0])}
+  return (
+    <li className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex min-w-0 items-center gap-3">
+        <StatusIcon
+          className={cn("h-5 w-5 shrink-0", report ? "text-green-600" : "text-muted-foreground")}
+          aria-hidden
         />
-        <label
-          htmlFor={id}
-          className="flex min-w-0 flex-1 gap-x-4 rounded-md border px-4 py-2 text-sm hover:cursor-pointer"
-        >
-          <div className="shrink-0 font-semibold">
-            {report || selectedFile ? "Modifier le fichier" : "Ajouter un fichier"}
-          </div>
-          <div className="truncate">
-            {selectedFile?.name ?? (report ? "✅ Votre fichier a été envoyé!" : "Pas de fichier")}
-          </div>
-        </label>
-        <Button type="button" className="shrink-0" disabled={isDisabled} onClick={onSubmit}>
-          {isUploading
-            ? <LoadingDots color="#808080" />
-            : "Envoyer le fichier"
-          }
-        </Button>
+        <div className="min-w-0">
+          <div className="font-medium">{label}</div>
+          {selectedFile ? (
+            <div className="flex items-center gap-1 text-sm text-sky-700">
+              <FileText className="h-4 w-4 shrink-0" aria-hidden />
+              <span className="truncate">{selectedFile.name}</span>
+            </div>
+          ) : (
+            <div className="text-sm text-muted-foreground" suppressHydrationWarning>
+              {report ? formatUploadDate(report.updatedAt) : "Pas encore déposé"}
+            </div>
+          )}
+        </div>
       </div>
-    )}
-  </div>
-)
+
+      <div className="flex shrink-0 items-center gap-2 pl-8 sm:pl-0">
+        {canUpload && (
+          <input
+            key={inputVersion}
+            ref={inputRef}
+            id={id}
+            type="file"
+            accept="application/pdf"
+            className="hidden"
+            disabled={isDisabled}
+            onChange={(event) => onFileChange(event.target.files?.[0])}
+          />
+        )}
+
+        {selectedFile ? (
+          <>
+            <Button
+              type="button"
+              variant="ghost"
+              className={ACTION_BUTTON_CLASSNAME}
+              disabled={isDisabled}
+              onClick={() => onFileChange(undefined)}
+            >
+              Annuler
+            </Button>
+            <Button
+              type="button"
+              className={ACTION_BUTTON_CLASSNAME}
+              disabled={isDisabled}
+              onClick={onSubmit}
+            >
+              {isUploading ? <LoadingDots color="#808080" /> : "Envoyer"}
+            </Button>
+          </>
+        ) : (
+          <>
+            {report && (
+              <FilePreviewButton
+                filename={report.fileUrl}
+                label="Consulter"
+                className={cn(ACTION_BUTTON_CLASSNAME, "border-input")}
+              />
+            )}
+            {canUpload && (
+              <Button
+                type="button"
+                variant={report ? "outline" : "default"}
+                className={ACTION_BUTTON_CLASSNAME}
+                disabled={isDisabled}
+                onClick={() => inputRef.current?.click()}
+              >
+                {report ? "Remplacer" : "Déposer"}
+              </Button>
+            )}
+          </>
+        )}
+      </div>
+    </li>
+  )
+}
 
 const ReportsSection = ({ kind, canUpload }: { kind: NationalReportKind, canUpload: boolean }) => {
   const user = useAtomValue(userAtom)
@@ -228,10 +284,24 @@ const ReportsSection = ({ kind, canUpload }: { kind: NationalReportKind, canUplo
     }
   }
 
+  const uploadedCount = slots.filter(({ slot }) => team.reports?.some(
+    (report) => report.reportType === reportType && report.problemNumber === slot && report.fileUrl,
+  )).length
+
   return (
     <Card>
       <CardHeader>
-        <CardTitle>{title}</CardTitle>
+        <div className="flex items-start justify-between gap-4">
+          <CardTitle>{title}</CardTitle>
+          <span
+            className={cn(
+              "shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold tabular-nums",
+              uploadedCount === slots.length ? "bg-green-100 text-green-700" : "bg-muted text-muted-foreground",
+            )}
+          >
+            {uploadedCount}/{slots.length} déposés
+          </span>
+        </div>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -241,25 +311,30 @@ const ReportsSection = ({ kind, canUpload }: { kind: NationalReportKind, canUplo
           </p>
         )}
 
-        {slots.map(({ slot, label }) => (
-          <ReportRow
-            key={slot}
-            id={`${kind}-${slot}`}
-            label={label}
-            report={team.reports?.find(
-              (item) => item.reportType === reportType && item.problemNumber === slot,
-            )}
-            selectedFile={files[slot]}
-            canUpload={canUpload && isTeamLeader}
-            inputVersion={inputVersions[slot] ?? 0}
-            isDisabled={uploadingSlot !== undefined}
-            isUploading={uploadingSlot === slot}
-            onSubmit={() => submit(slot, label)}
-            onFileChange={(file) => {
-              setFiles((current) => ({ ...current, [slot]: file }))
-            }}
-          />
-        ))}
+        <ul className="divide-y rounded-lg border">
+          {slots.map(({ slot, label }) => (
+            <ReportRow
+              key={slot}
+              id={`${kind}-${slot}`}
+              label={label}
+              report={team.reports?.find(
+                (item) => item.reportType === reportType && item.problemNumber === slot,
+              )}
+              selectedFile={files[slot]}
+              canUpload={canUpload && isTeamLeader}
+              inputVersion={inputVersions[slot] ?? 0}
+              isDisabled={uploadingSlot !== undefined}
+              isUploading={uploadingSlot === slot}
+              onSubmit={() => submit(slot, label)}
+              onFileChange={(file) => {
+                setFiles((current) => ({ ...current, [slot]: file }))
+                if (!file) {
+                  setInputVersions((current) => ({ ...current, [slot]: (current[slot] ?? 0) + 1 }))
+                }
+              }}
+            />
+          ))}
+        </ul>
 
         {canUpload && isTeamLeader && (
           <p className="text-xs text-muted-foreground">
