@@ -32,8 +32,10 @@ export class ExcelController {
   @UseGuards(AdminGuard)
   @Get('participant-details')
   @Header('Content-Type', 'text/xlsx')
-  async downloadParticipantDetails(@Res() res: Response) {
-    const file = await this.excelService.downloadParticipantDetails();
+  async downloadParticipantDetails(@Req() req: Request, @Res() res: Response) {
+    const file = await this.excelService.downloadParticipantDetails(
+      req.cookies?.['payload-token'] ?? '',
+    );
     if (!file) {
       return new BadRequestException();
     }

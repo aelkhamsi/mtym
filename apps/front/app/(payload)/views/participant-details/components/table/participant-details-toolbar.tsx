@@ -9,6 +9,8 @@ import { TableFacetedFilter } from "@/app/(payload)/components/table-faceted-fil
 import type { AdminOption } from "./columns"
 import { Input } from "@mdm/ui"
 import { useState } from "react"
+import { FileTextIcon } from "@radix-ui/react-icons"
+import { exportExcel } from "@/app/(payload)/utils/export-excel"
 
 export interface ParticipantDetailsToolbarProps<TData> {
   table: Table<TData>
@@ -86,6 +88,17 @@ export function ParticipantDetailsToolbar<TData>({
       </div>
 
       <div className="flex space-x-4">
+        {/* excel export */}
+        <Button
+          variant="outline"
+          size="sm"
+          className="ml-auto hidden h-8 lg:flex"
+          onClick={() => exportExcel('participant-details')}
+        >
+          <FileTextIcon className="mr-2 h-4 w-4" />
+          Export Participant Details
+        </Button>
+
         <ParticipantDetailsViewOptions table={table} />
       </div>
     </div>

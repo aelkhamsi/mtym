@@ -1,3 +1,4 @@
+import { applicationsColumns } from './columns.excel';
 import { educationLevelLabelMap, educationFieldLabelMap, regionLabelMap, cityLabelMap, guardianLabelMap, yesNoLabelMap, previousParticipationLabelMap, departureShuttleLabelMap } from '@mdm/shared';
 
 export const applicationsRowFactory = (
@@ -112,11 +113,6 @@ export const participantDetailsRowFactory = (
   /* Rows are written positionally (Object.values), so the key order below
    * must match participantDetailsColumns. */
   return participantDetails.map((details: any) => ({
-    id: details?.id,
-    userId: details?.user?.id,
-    firstName: details?.user?.firstName,
-    lastName: details?.user?.lastName,
-
     gender: details?.gender,
     guardianFullName: details?.guardianFullName,
     guardianPhoneNumber: details?.guardianPhoneNumber,
@@ -148,4 +144,32 @@ export const participantDetailsRowFactory = (
 
     status: details?.status,
   }));
+};
+
+/* Rows of the participant details sheet, as arrays matching
+ * participantDetailsSheetColumns: User Id, the user's application row without
+ * its id, then the participant details row. `applications` come from
+ * ApplicationService.findAllForExport (with their user). */
+export const participantDetailsSheetRows = (
+  participantDetails: any[],
+  applications: any[],
+  configService,
+  adminNames: Map<string, string>,
+  roommateNames: Map<string, string>,
+) => {
+  const applicationRows = applicationsRowFactory(applications, configService, adminNames);
+  const applicationCellsByUserId = new Map(
+    applications.map((application, index) => {
+      const { id, ...cells } = applicationRows[index];
+      return [application?.user?.id, Object.values(cells)];
+    }),
+  );
+  const noApplicationCells = Array(applicationsColumns.length - 1).fill(null);
+  const detailsRows = participantDetailsRowFactory(participantDetails, configService, roommateNames);
+
+  return participantDetails.map((details, index) => [
+    details?.user?.id,
+    ...(applicationCellsByUserId.get(details?.user?.id) ?? noApplicationCells),
+    ...Object.values(detailsRows[index]),
+  ]);
 };

@@ -73,13 +73,7 @@ export const applicationsColumns = [
 ];
 
 export const participantDetailsColumns = [
-  // Identity (1-4)
-  { header: 'Id', key: 'id', width: 5 },
-  { header: 'User Id', key: 'user-id', width: 5 },
-  { header: 'First Name', key: 'first-name', width: 15 },
-  { header: 'Last Name', key: 'last-name', width: 15 },
-
-  // Medical information (5-18)
+  // Medical information (1-14)
   { header: 'Gender', key: 'gender', width: 10 },
   { header: 'Guardian Full Name', key: 'guardian-full-name', width: 20 },
   { header: 'Guardian Phone Number', key: 'guardian-phone-number', width: 18 },
@@ -95,23 +89,29 @@ export const participantDetailsColumns = [
   { header: 'Special Needs', key: 'special-accommodations', width: 10 },
   { header: 'Special Needs Details', key: 'special-accommodations-details', width: 25 },
 
-  // Logistics (19-22)
+  // Logistics (15-18)
   { header: 'Departure Shuttle', key: 'need-departure-shuttle', width: 15 },
   { header: 'Estimated Arrival Time', key: 'estimated-arrival-time', width: 10 },
   { header: 'Return Shuttle', key: 'need-arrival-shuttle', width: 10 },
   { header: 'Roommate Preference', key: 'roommate-preference', width: 20 },
 
-  // Activities (23-25)
+  // Activities (19-21)
   { header: 'Have Talent', key: 'have-talent', width: 10 },
   { header: 'Talent Description', key: 'talent-description', width: 25 },
   { header: 'Workshops', key: 'workshops', width: 45 },
 
-  // Files (26-29)
+  // Files (22-25)
   { header: 'Photo', key: 'photo', width: 10 },
   { header: 'Identity Document', key: 'identity-document', width: 10 },
   { header: 'Code of Conduct', key: 'code-of-conduct', width: 10 },
   { header: 'Parental Authorization', key: 'parental-authorization', width: 10 },
 
-  // Status (30)
+  // Status (26)
   { header: 'Status', key: 'status', width: 15 },
+];
+
+export const participantDetailsSheetColumns = [
+  { header: 'User Id', key: 'user-id', width: 8 },
+  ...applicationsColumns.slice(1).map((column) => ({ ...column, key: `application-${column.key}` })),
+  ...participantDetailsColumns.map((column) => ({ ...column, key: `participant-details-${column.key}` })),
 ];
