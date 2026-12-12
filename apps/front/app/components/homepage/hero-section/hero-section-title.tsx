@@ -1,11 +1,8 @@
-
 const HeroSectionTitle = () => {
   return (
-    <div className='w-full space-y-2 lg:w-2/3'>
-      <h1 className='font-neco text-center text-white text-4xl font-bold tracking-[0.02em] text-wrap:balance lg:text-4xl lg:leading-[3rem]'>
-        Les inscriptions MTYM 4e édition sont fermées!
-      </h1>
-    </div>
+    <h1 className="max-w-3xl font-neco text-3xl font-bold leading-tight tracking-[0.02em] text-white [text-wrap:balance] sm:text-4xl md:text-5xl md:leading-[1.15]">
+      La scène de la recherche mathématique pour les lycéen·nes
+    </h1>
   )
 }
 

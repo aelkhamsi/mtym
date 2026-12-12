@@ -1,10 +1,11 @@
+// Glowing orange line under the logo. Sized to its container so it never overflows on mobile.
 const HeroSectionSeparator = () => {
   return (
-    <div className="w-[80rem] relative">
-      <div className="absolute inset-x-40 top-0 bg-gradient-to-r from-transparent via-[#F6A806] to-transparent h-[2px] lg:w-3/4 blur-sm" />
-      <div className="absolute inset-x-40 top-0 bg-gradient-to-r from-transparent via-[#F6A806] to-transparent h-px lg:w-3/4" />
-      <div className="absolute inset-x-80 top-0 bg-gradient-to-r from-transparent via-[#F6A806] to-transparent h-[5px] lg:w-2/4 blur-sm" />
-      <div className="absolute inset-x-80 top-0 bg-gradient-to-r from-transparent via-[#F6A806] to-transparent h-px lg:w-2/4" />
+    <div className="relative h-[5px] w-full max-w-2xl" aria-hidden>
+      <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#F6A806] to-transparent blur-sm" />
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F6A806] to-transparent" />
+      <div className="absolute inset-x-[25%] top-0 h-[5px] bg-gradient-to-r from-transparent via-[#F6A806] to-transparent blur-sm" />
+      <div className="absolute inset-x-[25%] top-0 h-px bg-gradient-to-r from-transparent via-[#F6A806] to-transparent" />
     </div>
   )
 }

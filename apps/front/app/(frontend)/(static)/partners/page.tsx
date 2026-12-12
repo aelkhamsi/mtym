@@ -1,7 +1,6 @@
 import { redirect } from 'next/navigation'
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import SectionContainer from '@/app/components/section-container'
 import PartnerCard from './partner-card'
 import PartnersTabs, { isPartnerScope } from './partners-tabs'
 
@@ -91,43 +90,64 @@ export default async function PartnersPage({ searchParams }: Props) {
     .filter((section) => section.partners.length > 0)
 
   return (
-    <SectionContainer className="pt-24 pb-20 z-0">
-      <div className="space-y-8">
-        <PartnersTabs current={scope} />
+    <div className="w-full bg-white px-6 md:px-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 pb-24 pt-28 md:gap-20 md:pt-32">
+        {/* Page header */}
+        <header className="flex flex-col gap-5">
+          <span className="w-fit rounded-full bg-[#F6A806]/15 px-3 py-1 text-xs font-bold text-[#7A5403]">
+            Partenaires
+          </span>
+          <h1 className="font-neco text-4xl font-bold leading-tight text-[#244B3A] md:text-5xl">
+            Nos partenaires
+          </h1>
+          <p className="max-w-3xl text-lg leading-relaxed text-gray-600">
+            Organisateurs, partenaires et établissements hôtes : ils rendent possible le Moroccan Tournament of Young Mathematicians.
+          </p>
+          <div className="pt-2">
+            <PartnersTabs current={scope} />
+          </div>
+        </header>
 
         {sections.length === 0 ? (
-          <p className="text-center text-gray-500">
+          <p className="rounded-3xl border border-gray-100 bg-[#F9FAFB] p-12 text-center text-gray-500">
             Nos partenaires seront bientôt annoncés.
           </p>
         ) : (
-          sections.map((section) => (
-            <div key={`${scope}-${section.id}`}>
-              <h2
-                className="animate-fade-up opacity-0 text-center text-3xl font-bold drop-shadow-sm"
-                style={{ animationDelay: '0.30s', animationFillMode: 'forwards' }}
+          sections.map((section) => {
+            const single = section.partners.length === 1
+            return (
+              <section
+                key={`${scope}-${section.id}`}
+                className="flex flex-col gap-8 animate-fade-up opacity-0"
+                style={{ animationDelay: '0.15s', animationFillMode: 'forwards' }}
               >
-                <span className="font-neco text-[#244B3A]">{section.name}</span>
-              </h2>
+                <div className="flex items-baseline justify-between gap-4 border-b border-gray-100 pb-4">
+                  <h2 className="font-neco text-2xl font-bold leading-tight text-[#244B3A] md:text-3xl">
+                    {section.name}
+                  </h2>
+                  <span className="font-mono text-xs tracking-[0.18em] text-[#7A5403]">
+                    {String(section.partners.length).padStart(2, '0')}
+                  </span>
+                </div>
 
-              <div
-                className={`flex flex-wrap justify-center gap-6 p-8 rounded-lg animate-fade-up opacity-0 ${section.partners.length > 3 ? '[&>*]:sm:w-[calc(50%-0.75rem)] [&>*]:lg:w-[calc(25%-1.125rem)]' : '[&>*]:sm:w-[calc(50%-0.75rem)] [&>*]:lg:w-[calc(33.333%-1rem)]'}`}
-                style={{ animationDelay: '0.30s', animationFillMode: 'forwards' }}
-              >
-                {section.partners.map((partner) => (
-                  <PartnerCard
-                    key={partner.id}
-                    imageSrc={partner.imageSrc}
-                    imageAlt={partner.imageAlt}
-                    imageWidth={partner.imageWidth}
-                    imageHeight={partner.imageHeight}
-                    description={partner.description}
-                  />
-                ))}
-              </div>
-            </div>
-          ))
+                <div className={single ? '' : 'grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3'}>
+                  {section.partners.map((partner) => (
+                    <PartnerCard
+                      key={partner.id}
+                      imageSrc={partner.imageSrc}
+                      imageAlt={partner.imageAlt}
+                      imageWidth={partner.imageWidth}
+                      imageHeight={partner.imageHeight}
+                      description={partner.description}
+                      layout={single ? 'horizontal' : 'vertical'}
+                    />
+                  ))}
+                </div>
+              </section>
+            )
+          })
         )}
       </div>
-    </SectionContainer>
+    </div>
   )
 }

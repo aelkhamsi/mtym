@@ -72,8 +72,6 @@ const formatUploadDate = (date: string) => {
   return `Déposé le ${day} à ${time}`
 }
 
-/* One line per file: status and label on the left, actions on the right.
- * Choosing a file only selects it; "Envoyer" uploads it and "Annuler" drops it. */
 const ReportRow = ({
   id,
   label,

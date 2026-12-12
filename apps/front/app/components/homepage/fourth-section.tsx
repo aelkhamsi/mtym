@@ -1,89 +1,109 @@
 import Link from "next/link";
+import { ReactNode } from "react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import CtaButton from '../cta/cta-button';
-import { Button } from "@mdm/ui";
 
-const ParticipationStepsSection = () => {
-  return (
-    <div className="w-full flex flex-col justify-center items-center pt-12 px-2 space-y-14">
-      <h1 className='text-3xl text-center font-bold font-neco'>
-        Comment participer ?
-      </h1>
+type Step = {
+  title: string
+  deadline: string
+  description: ReactNode
+  action: ReactNode
+}
 
-      <div
-        className="flex flex-col space-y-10 md:flex-row md:space-y-0 w-full lg:w-3/4 my-4"
+const steps: Step[] = [
+  {
+    title: 'Soumets ta candidature',
+    deadline: 'Avant le 30 juillet 2026',
+    description: 'Vous devez remplir et soumettre votre candidature de façon individuelle.',
+    action: <CtaButton label="Candidature" />,
+  },
+  {
+    title: 'Crée ou rejoins ton équipe',
+    deadline: 'Avant le 30 juillet 2026',
+    description: 'Vous devez créer votre propre équipe ou rejoindre une équipe déjà existante.',
+    action: <CtaButton label="Équipe" href="/profile/team" />,
+  },
+  {
+    title: 'Résous les problèmes',
+    deadline: 'Rapport avant le 7 septembre 2026',
+    description: (
+      <>
+        Les participant·es ayant soumis un dossier complet et intégré·es à une équipe de 3 à 5 membres peuvent dès à présent commencer à travailler sur les problèmes, rédiger leur rapport et le soumettre.
+      </>
+    ),
+    action: (
+      <Link
+        href="/tournament-format"
+        className="group inline-flex h-11 items-center gap-2 font-semibold text-[#244B3A] underline-offset-[6px] hover:underline"
       >
-        <div className='w-full flex flex-col items-center'>
-          <span className="inline-block border bg-[#244B3A] text-white px-4 py-2 rounded-full text-2xl">
-            1
-          </span>
+        En savoir plus
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+      </Link>
+    ),
+  },
+]
 
-          <div className='text-center p-6 text-lg font-semibold text-[#244B3A]'>
-            Soumets ta candidature
-          </div>
-
-          <div className='text-center p-6'>
-            Vous devez remplir et soumettre votre candidature de façon individuelle avant le <span className='font-bold'>30 juillet 2026</span>.
-          </div>
-
-          <CtaButton label="Candidature" />
-        </div>
-
-        <div className='w-full flex flex-col items-center'>
-          <span className="inline-block border bg-[#244B3A] text-white px-4 py-2 rounded-full text-2xl">
-            2
-          </span>
-
-          <div className='text-center p-6 text-lg font-semibold text-[#244B3A]'>
-            Crée ou Rejoins ton équipe
-          </div>
-
-          <div className='text-center p-6'>
-            Vous devez créer voter propore équipe ou rejoindre une équipe déjà existante avant le  <span className='font-bold'>30 juillet 2026</span>.
-          </div>
-
-          <CtaButton label="Équipe" href='/profile/team' />
-        </div>
-
-        <div className='w-full text-center'>
-          <span className="inline-block border bg-[#244B3A] text-white px-4 py-2 rounded-full text-2xl">
-            3
-          </span>
-
-          <div className='text-center p-6 text-lg font-semibold text-[#244B3A]'>
-            Résous les problèmes
-          </div>
-
-          <div className='text-center p-6'>
-            Les participant·es ayant soumis un dossier complet et intégré·es à une équipe de 3 à 5 membres peuvent dès à présent commencer à travailler sur les problèmes, rédiger leur rapport et le soumettre avant le <span className='font-bold'>7 septembre 2026</span>.
-          </div>
-
-          <Link href="/tournament-format">
-            <Button className='w-fit bg-transparent text-black border border-black hover:text-white'>
-              Learn more
-            </Button>
-          </Link>
-        </div>
-      </div>
+const StepCard = ({ step, index }: { step: Step; index: number }) => (
+  <li className="flex flex-col gap-5 rounded-3xl border border-gray-100 bg-[#F9FAFB] p-8">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#244B3A] font-neco text-xl font-bold text-white">
+        {index + 1}
+      </span>
+      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FEF6E6] px-3 py-1 text-xs font-semibold text-[#9A6A04]">
+        <CalendarDays className="h-3.5 w-3.5" />
+        {step.deadline}
+      </span>
     </div>
-  )
-}
 
-const TutorialSection = () => {
-  return (
-    <div 
-      className="flex justify-center p-4"
-    >
-      <iframe width="718" height="450" src="https://www.youtube.com/embed/4FmoWRmPn64?si=33vWIDqmvNKTE7lu" title="YouTube video player" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen></iframe>
-    </div>
-  )
-}
+    <h3 className="text-xl font-bold text-gray-900">{step.title}</h3>
+    <p className="leading-relaxed text-gray-600">{step.description}</p>
+
+    {/* Pinned to the bottom so the actions line up across cards */}
+    <div className="mt-auto pt-2">{step.action}</div>
+  </li>
+)
 
 const FourthSection = () => {
   return (
-    <div className='space-y-10 mb-10'>
-      <ParticipationStepsSection />
-      <TutorialSection />
-    </div>
+    <section className="w-full bg-white px-6 md:px-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-12 pb-24 pt-16 md:gap-16 md:pt-20">
+
+        {/* Header */}
+        <div className="flex flex-col gap-4">
+          <span className="w-fit rounded-full bg-[#629F73]/10 px-3 py-1 text-xs font-bold text-[#244B3A]">
+            Participer
+          </span>
+          <h2 className="font-neco text-3xl font-bold leading-tight text-gray-900 md:text-4xl">
+            Comment participer ?
+          </h2>
+        </div>
+
+        {/* Steps */}
+        <ol className="grid grid-cols-1 gap-6 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <StepCard key={step.title} step={step} index={index} />
+          ))}
+        </ol>
+
+        {/* Tutorial video */}
+        <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+          <p className="text-center text-sm font-semibold uppercase tracking-wider text-gray-500">
+            Tutoriel vidéo
+          </p>
+          <div className="relative aspect-video w-full overflow-hidden rounded-3xl border border-gray-100 bg-gray-100 shadow-sm">
+            <iframe
+              className="absolute inset-0 h-full w-full"
+              src="https://www.youtube.com/embed/4FmoWRmPn64?si=33vWIDqmvNKTE7lu"
+              title="Tutoriel MTYM"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 

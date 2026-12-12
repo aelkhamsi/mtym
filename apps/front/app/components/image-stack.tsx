@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { cn } from "@mdm/utils";
 
 type Image = {
   name: string;
@@ -11,9 +12,11 @@ type Image = {
 export const ImageStack = ({
   images,
   autoplay = false,
+  className,
 }: {
   images: Image[];
   autoplay?: boolean;
+  className?: string;
 }) => {
   const [active, setActive] = useState(0);
   const [rotations] = useState(() =>
@@ -34,7 +37,7 @@ export const ImageStack = ({
   }, [autoplay]);
 
   return (
-    <div className="relative isolate h-60 md:h-80 w-full max-w-sm md:max-w-lg mx-auto antialiased">
+    <div className={cn("relative isolate h-60 md:h-80 w-full max-w-sm md:max-w-lg mx-auto antialiased", className)}>
       <AnimatePresence>
         {images.map((image, index) => (
           <motion.div
@@ -70,7 +73,7 @@ export const ImageStack = ({
               alt={image.name}
               fill
               draggable={false}
-              sizes="(max-width: 768px) 100vw, 300px"
+              sizes="(max-width: 1024px) 100vw, 40vw"
               className="h-full w-full object-cover rounded-3xl object-center"
             />
           </motion.div>

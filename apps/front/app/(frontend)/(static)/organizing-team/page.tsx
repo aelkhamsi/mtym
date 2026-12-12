@@ -1,10 +1,8 @@
 import { getPayload } from 'payload'
 import config from '@payload-config'
-import Link from 'next/link'
 import Image from 'next/image'
 import { shuffle } from '@mdm/utils'
-import SectionContainer from '@/app/components/section-container'
-
+import { ArrowUpRight } from 'lucide-react'
 
 type Organizer = {
   id: string
@@ -18,8 +16,6 @@ type CategorySection = {
   name: string
   members: Organizer[]
 }
-
-
 
 type Row =
   | { type: 'full'; section: CategorySection }
@@ -51,77 +47,104 @@ const groupSectionsIntoRows = (sections: CategorySection[]): Row[] => {
   return rows
 }
 
-const Card = ({
-  name,
-  imageSrc,
-  portfolioSrc,
-}: {
-  name: string
-  imageSrc: string
-  portfolioSrc?: string
-}) => {
+const initials = (name: string) =>
+  name
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join('')
+
+const portfolioLabel = (url: string) =>
+  url.includes('linkedin.com') ? 'LinkedIn' : 'Site web'
+
+const Card = ({ person }: { person: Organizer }) => {
+  const { name, imageSrc, portfolioSrc } = person
+
   const inner = (
-    <div className="w-[10rem] border-b-4 border-[#F6A806] flex flex-col justify-between items-center space-y-2 rounded-md py-2">
-      <div className="h-fit">
+    <>
+      <div className="relative aspect-square overflow-hidden rounded-2xl bg-[#F3F7F4]">
         {imageSrc ? (
-          // Uploaded photos are served straight from disk by nginx (see
-          // staticDir / UPLOAD_DIR), so skip Next's image optimizer which only
-          // reads the build-time public folder and 404s on runtime uploads.
           <Image
             src={imageSrc}
             alt={name}
-            width={160}
-            height={160}
+            fill
             unoptimized
-            className="w-[160px] h-[160px] object-cover object-center rounded"
+            className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
           />
         ) : (
-          <div className="w-[160px] h-[160px] bg-gray-100 rounded" />
+          <div className="flex h-full w-full items-center justify-center font-neco text-3xl font-bold text-[#244B3A]/60">
+            {initials(name)}
+          </div>
         )}
       </div>
 
-      <div className="text-sm text-center font-semibold">{name}</div>
-    </div>
+      <span
+        className="h-1 w-8 rounded-full bg-[#F6A806] transition-all duration-300 group-hover:w-16"
+        aria-hidden
+      />
+
+      <div className="flex flex-col gap-0.5">
+        <span className="font-semibold leading-snug text-gray-900">{name}</span>
+        {portfolioSrc && (
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-gray-500 transition-colors group-hover:text-[#244B3A]">
+            {portfolioLabel(portfolioSrc)}
+            <ArrowUpRight className="h-3 w-3" />
+          </span>
+        )}
+      </div>
+    </>
   )
 
-
   if (!portfolioSrc) {
-    return inner
+    return <li className="group flex flex-col gap-3">{inner}</li>
   }
 
   return (
-    <Link
-      href={portfolioSrc}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="cursor-pointer transition-transform duration-200 hover:-translate-y-1"
-    >
-      {inner}
-    </Link>
+    <li>
+      <a
+        href={portfolioSrc}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex flex-col gap-3 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#629F73]"
+      >
+        {inner}
+      </a>
+    </li>
   )
 }
 
-const CategoryBlock = ({ section }: { section: CategorySection }) => (
-  <div className="space-y-4">
-    <h2 className="text-center text-3xl font-bold font-neco drop-shadow-sm">
-      <span className="text-[#244B3A]">{section.name}</span>
+const CategoryHeader = ({ section }: { section: CategorySection }) => (
+  <div className="flex items-baseline justify-between gap-4 border-b border-gray-100 pb-4">
+    <h2 className="font-neco text-2xl font-bold leading-tight text-[#244B3A] md:text-3xl">
+      {section.name}
     </h2>
-
-    <div
-      className={`flex flex-wrap gap-6 p-8 rounded-lg md:gap-x-12 ${
-        section.members.length <= 2 ? 'justify-center' : 'justify-around'
-      }`}
-    >
-      {section.members.map((person) => (
-        <Card
-          key={person.id}
-          name={person.name}
-          imageSrc={person.imageSrc}
-          portfolioSrc={person.portfolioSrc}
-        />
-      ))}
-    </div>
+    <span className="font-mono text-xs tracking-[0.18em] text-[#7A5403]">
+      {String(section.members.length).padStart(2, '0')}
+    </span>
   </div>
+)
+
+const CategoryBlock = ({ section }: { section: CategorySection }) => (
+  <section className="flex flex-col gap-8">
+    <CategoryHeader section={section} />
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">
+      {section.members.map((person) => (
+        <Card key={person.id} person={person} />
+      ))}
+    </ul>
+  </section>
+)
+
+const SmallCategoryBlock = ({ section }: { section: CategorySection }) => (
+  <section className="flex flex-col gap-8">
+    <CategoryHeader section={section} />
+    <ul className="grid grid-cols-2 gap-x-6 gap-y-10">
+      {section.members.map((person) => (
+        <Card key={person.id} person={person} />
+      ))}
+    </ul>
+  </section>
 )
 
 export default async function OrganizingTeamPage() {
@@ -140,11 +163,6 @@ export default async function OrganizingTeamPage() {
     organizersResult.docs.map((doc) => {
       const photo =
         doc.photo && typeof doc.photo === 'object' ? doc.photo : null
-
-      // Use the URL Payload provides so storage stays swappable (MinIO/S3 or
-      // local disk). Prefer the 500x500 center-cropped "card" size (respects
-      // the focal point set in admin); fall back to the original for photos
-      // uploaded before imageSizes/crop was configured.
       const imageSrc =
         (photo?.sizes?.card?.url as string | undefined) ??
         (photo?.url as string | undefined) ??
@@ -180,10 +198,24 @@ export default async function OrganizingTeamPage() {
   const rows = groupSectionsIntoRows(sections)
 
   return (
-    <SectionContainer className="pt-24 pb-20 z-0">
-      <div className="space-y-12">
+    <div className="w-full bg-white px-6 md:px-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-16 pb-24 pt-28 md:gap-20 md:pt-32">
+        {/* Page header */}
+        <header className="flex flex-col gap-5">
+          <span className="w-fit rounded-full bg-[#629F73]/10 px-3 py-1 text-xs font-bold text-[#244B3A]">
+            Qui sommes-nous ?
+          </span>
+          <h1 className="font-neco text-4xl font-bold leading-tight text-[#244B3A] md:text-5xl">
+            L&apos;équipe organisatrice
+          </h1>
+          <p className="max-w-3xl text-lg leading-relaxed text-gray-600">
+            Nous sommes des passionné·es de science, uni·es par le désir de partager et de former les leaders de demain.
+            Notre vision est celle d&apos;un Maroc où chaque jeune a la possibilité de réaliser son plein potentiel grâce à une éducation de qualité.
+          </p>
+        </header>
+
         {rows.length === 0 ? (
-          <p className="text-center text-gray-500">
+          <p className="rounded-3xl border border-gray-100 bg-[#F9FAFB] p-12 text-center text-gray-500">
             L&apos;équipe sera bientôt dévoilée.
           </p>
         ) : (
@@ -193,21 +225,16 @@ export default async function OrganizingTeamPage() {
             ) : (
               <div
                 key={`group-${i}`}
-                className="flex flex-wrap justify-center gap-x-12 gap-y-8"
+                className="grid grid-cols-1 gap-16 md:grid-cols-2 lg:grid-cols-3"
               >
                 {row.sections.map((section) => (
-                  <div
-                    key={section.id}
-                    className="flex-1 min-w-[16rem] max-w-md"
-                  >
-                    <CategoryBlock section={section} />
-                  </div>
+                  <SmallCategoryBlock key={section.id} section={section} />
                 ))}
               </div>
             ),
           )
         )}
       </div>
-    </SectionContainer>
+    </div>
   )
 }

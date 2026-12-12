@@ -13,8 +13,8 @@ const LABELS: Record<PartnerScope, string> = {
 
 export default function PartnersTabs({ current }: { current: PartnerScope }) {
   return (
-    <nav aria-label="Type de partenaires" className="flex justify-center">
-      <div className="flex w-full max-w-md rounded-full bg-[#244B3A]/10 px-1 py-0">
+    <nav aria-label="Type de partenaires" className="flex">
+      <div className="flex w-full max-w-md gap-1 rounded-full bg-[#244B3A]/10 p-1">
         {PARTNER_SCOPES.map((scope) => {
           const active = scope === current
           return (
