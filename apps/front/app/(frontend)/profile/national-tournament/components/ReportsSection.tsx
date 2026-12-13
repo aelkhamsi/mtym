@@ -1,7 +1,7 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { CircleCheck, CircleDashed, FileText } from "lucide-react"
+import { CircleCheck, CircleDashed, FileText, Lock } from "lucide-react"
 import { MTYM_REPORT_MAX_FILE_SIZE } from "@mdm/shared"
 import {
   Button,
@@ -301,9 +301,15 @@ const ReportsSection = ({ kind, canUpload }: { kind: NationalReportKind, canUplo
           </span>
         </div>
         <CardDescription>{description}</CardDescription>
+        {!canUpload && (
+          <p className="flex items-center gap-2 pt-1 text-sm font-medium text-amber-800">
+            <Lock className="h-4 w-4 shrink-0" aria-hidden />
+            La date limite de dépôt est dépassée : il n&apos;est plus possible de déposer ou de remplacer des fichiers.
+          </p>
+        )}
       </CardHeader>
       <CardContent className="space-y-4">
-        {!isTeamLeader && (
+        {canUpload && !isTeamLeader && (
           <p className="rounded-md bg-muted p-3 text-sm text-muted-foreground">
             Lecture seule : seul le responsable de l&apos;équipe peut déposer ou remplacer les fichiers.
           </p>
