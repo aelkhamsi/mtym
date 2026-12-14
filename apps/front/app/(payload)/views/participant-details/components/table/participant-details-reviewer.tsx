@@ -17,15 +17,20 @@ import type { AdminOption } from "./columns"
 const UNASSIGNED = "__unassigned__"
 
 /* Disabled while the participant has not started the form: the review is
- * attached to the participant details record */
+ * attached to the participant details record.
+ * By default the new reviewer is written to participantDetailsAtom (the
+ * participant details table); pages holding the record elsewhere pass
+ * onReviewerChange to update their own copy instead. */
 export function ParticipantDetailsReviewer({
   participantDetailsId,
   reviewerId,
   admins,
+  onReviewerChange,
 }: {
   participantDetailsId: number | null
   reviewerId: string | null
   admins: AdminOption[]
+  onReviewerChange?: (reviewerId: string | null) => void
 }) {
   const [participantDetails, setParticipantDetails] = useAtom(participantDetailsAtom)
   const [saving, setSaving] = useState(false)
@@ -41,17 +46,21 @@ export function ParticipantDetailsReviewer({
       }) as any
       if (response?.statusCode >= 400) throw new Error()
 
-      setParticipantDetails(participantDetails.map((entry: any) =>
-        entry.id === participantDetailsId
-          ? {
-              ...entry,
-              review: {
-                ...entry.review,
-                reviewerId: nextReviewerId,
-              },
-            }
-          : entry
-      ))
+      if (onReviewerChange) {
+        onReviewerChange(nextReviewerId)
+      } else {
+        setParticipantDetails(participantDetails.map((entry: any) =>
+          entry.id === participantDetailsId
+            ? {
+                ...entry,
+                review: {
+                  ...entry.review,
+                  reviewerId: nextReviewerId,
+                },
+              }
+            : entry
+        ))
+      }
       toast({ title: "Reviewer updated" })
     } catch {
       toast({ title: "Could not update reviewer", variant: "destructive" })

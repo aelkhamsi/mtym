@@ -10,6 +10,7 @@ import { ProfileSkeleton } from "@mdm/ui"
 import ApplicationPanel from "./layout/ApplicationPanel"
 import TeamPanel from "./layout/TeamPanel"
 import ParticipantDetailsPanel from "./layout/ParticipantDetailsPanel"
+import PageTabs from "./layout/PageTabs"
 
 export default function UserDetailsClient({
   applicationId,
@@ -47,13 +48,13 @@ export default function UserDetailsClient({
 
   return (
     <div className="w-full space-y-10">
-      <Header application={application} admins={admins}/>
+      <Header application={application} />
 
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
         <CandidateTabs application={application} team={application?.user?.team} />
 
-        <div className="sticky lg:mt-16 h-fit">
-          <ReviewerPanel application={application} />
+        <div className="sticky h-fit">
+          <ReviewerPanel application={application} admins={admins} />
         </div>
       </div>
     </div>
@@ -65,29 +66,15 @@ function CandidateTabs({ application, team }:{ application: any, team: any }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2 border-b" style={{ borderColor: "var(--theme-elevation-250)" }}>
-        {[
+      <PageTabs
+        tabs={[
           { id: "application", label: "Application" },
           { id: "participant-details", label: "Participant Details" },
           { id: "team", label: "Team" },
-        ].map((t) => (
-          <button
-            key={t.id}
-            onClick={() => setTab(t.id)}
-            className={`-mb-px px-5 py-3 text-lg font-semibold rounded-t-lg border transition-colors ${
-              tab === t.id
-                ? "text-white"
-                : "text-muted-foreground hover:text-foreground"
-            }`}
-            style={tab === t.id
-              ? { backgroundColor: "#F6A806", borderColor: "#F6A806", color: "black" }
-              : { backgroundColor: "var(--theme-elevation-50)", borderColor: "var(--theme-elevation-250)" }
-            }
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+        ]}
+        value={tab}
+        onChange={setTab}
+      />
 
       {tab === "application" && <ApplicationPanel application={application} />}
       {tab === "participant-details" &&

@@ -85,6 +85,7 @@ export class ApplicationService {
       .leftJoinAndSelect('application.user', 'user')
       .leftJoinAndSelect('user.team', 'team')
       .leftJoinAndSelect('user.participantDetails', 'participantDetails')
+      .leftJoinAndSelect('participantDetails.review', 'participantDetailsReview')
       .leftJoinAndSelect('application.review', 'review');
   }
 

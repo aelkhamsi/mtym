@@ -1,27 +1,14 @@
 'use client'
 
 import { useRouter } from "next/navigation"
-import { ExpandingArrow} from "@mdm/ui"
-import { Badge } from "@mdm/ui"
-import { formatDate, timeAgo } from "@mdm/utils"
-import EmailDialog from "./EmailDialog"
-import { AdminOption } from "../../../applications/components/table/columns"
-import { ApplicationReviewer } from "../../../applications/components/table/application-reviewer"
 import { ArrowLeft } from 'lucide-react';
 
 const Header = ({
   application,
-  admins
 }:{
   application: any,
-  admins: AdminOption[]
 }) => {
   const router = useRouter()
-  const applicationId = application?.id
-  const reviewerId = application?.review?.reviewerId
-  const sortedEmails = [...(application?.review?.emails ?? [])].sort(
-    (a, b) => new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime(),
-  )
 
   return (
     <>
@@ -43,16 +30,11 @@ const Header = ({
         </div>
 
         <div className="flex flex-col items-end gap-2">
+          {/* "Send email" button hidden for now
           <div className="flex items-center gap-4">
             <EmailDialog application={application} />
-            <ApplicationReviewer applicationId={applicationId} reviewerId={reviewerId} admins={admins} />
           </div>
-
-          {sortedEmails.length &&
-            <div className="text-xs">
-              Last email sent <span className="font-semibold">{timeAgo(sortedEmails[sortedEmails.length - 1]?.sentAt)}</span>
-            </div>
-          }
+          */}
         </div>
 
       </div>

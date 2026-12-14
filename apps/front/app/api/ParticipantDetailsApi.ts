@@ -1,3 +1,4 @@
+import type { ParticipantDetailsReview } from "@/app/schemas/participant-details-review.schema";
 import ApiMethods from "./ApiMethods";
 
 export const postParticipantDetails = (participantDetails: any) => {
@@ -28,7 +29,10 @@ export const putParticipantDetailsStatus = (id: number, status: 'DRAFTED' | 'COM
   return ApiMethods.put(url, {body});
 }
 
-export const putParticipantDetailsReview = (participantDetailsId: number, partialReview: { reviewerId?: string | null }) => {
+export const putParticipantDetailsReview = (
+  participantDetailsId: number,
+  partialReview: { reviewerId?: string | null } & Partial<ParticipantDetailsReview>,
+) => {
   const url = `/participant-details/review/${participantDetailsId}`;
   const body = {...partialReview};
   return ApiMethods.put(url, {body});
