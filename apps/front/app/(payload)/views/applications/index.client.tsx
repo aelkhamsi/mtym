@@ -24,6 +24,7 @@ export default function ApplicationsClient({
       setTableData(
         list.map((application: any) => ({
           id: application?.id,
+          userId: application?.user?.id,
           firstName: application?.user?.firstName,
           lastName: application?.user?.lastName,
           email: application?.user?.email,

@@ -3,7 +3,7 @@
 import { ColumnDef } from '@tanstack/react-table'
 import ApplicationStatus from './application-status'
 import { Button } from '@mdm/ui'
-import { useRouter } from 'next/navigation'
+import UserDetailsButton from '../../../components/user-details-button'
 import { ArrowUpDown } from 'lucide-react'
 import ApplicationEducationLevel from './application-education-level'
 import { ApplicationReviewer } from './application-reviewer'
@@ -14,6 +14,7 @@ export type AdminOption = { id: string; label: string }
 
 export type ApplicationRow = {
   id: string
+  userId: number,
   firstName: string,
   lastName: string,
   city: string,
@@ -23,20 +24,6 @@ export type ApplicationRow = {
   parentalAuhotizationCheck: ParentalAuthCheckValue,
   reviewerId: string | null,
   emails: {subject: string, content: string, sentAt: string}[]
-}
-
-const ActionButton = ({
-  applicationId,
-}:{
-  applicationId: string,
-}) => {
-  const router = useRouter()
-
-  return (
-    <Button onClick={() => router.push(`/admin/applications/${applicationId}`)}>
-      Show Details
-    </Button>
-  )
 }
 
 export const getColumns = (admins: AdminOption[]): ColumnDef<ApplicationRow>[] => [
@@ -226,10 +213,8 @@ export const getColumns = (admins: AdminOption[]): ColumnDef<ApplicationRow>[] =
   {
     id: "actionButton",
     cell: ({ row }) => {
-      const applicationId = row.original?.id;
- 
       return <div className='flex justify-end'>
-        <ActionButton applicationId={applicationId} />
+        <UserDetailsButton userId={row.original?.userId} />
       </div>
     }
   },

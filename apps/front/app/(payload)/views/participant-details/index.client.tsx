@@ -24,7 +24,7 @@ export default function ParticipantDetailsClient({
       setTableData(
         list.map((entry: any) => ({
           id: entry?.id ?? null,
-          applicationId: entry?.applicationId,
+          userId: entry?.user?.id,
           firstName: entry?.user?.firstName,
           lastName: entry?.user?.lastName,
           email: entry?.user?.email,

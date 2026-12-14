@@ -169,9 +169,9 @@ const TeamsMembers = ({
                         <DropdownMenuGroup>
                           <DropdownMenuItem 
                             className="hover:cursor-pointer hover:bg-gray-100"
-                            onClick={() => router.push(`/admin/applications/${member?.application?.id}`)}
+                            onClick={() => router.push(`/admin/users/${member.id}`)}
                           >
-                            Show Application
+                            Show Details
                           </DropdownMenuItem>
                           <DropdownMenuSeparator />
 

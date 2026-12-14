@@ -22,9 +22,9 @@ export const getApplicationById = (id: number, cookie?: string) => {
   return ApiMethods.get(url, {cookie});
 }
 
-export const getApplicationByUserId = (userId: number) => {
+export const getApplicationByUserId = (userId: number, cookie?: string) => {
   const url = `/applications/user/${userId}`
-  return ApiMethods.get(url)
+  return ApiMethods.get(url, {cookie})
 }
 
 export const putApplication = (id: number, partialApplication: any) => {

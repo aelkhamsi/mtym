@@ -3,7 +3,7 @@
 import { ColumnDef } from '@tanstack/react-table'
 import ParticipantDetailsStatus, { Status } from './participant-details-status'
 import { Button } from '@mdm/ui'
-import { useRouter } from 'next/navigation'
+import UserDetailsButton from '../../../components/user-details-button'
 import { ArrowUpDown } from 'lucide-react'
 import { ParticipantDetailsReviewer } from './participant-details-reviewer'
 
@@ -12,27 +12,13 @@ export type AdminOption = { id: string; label: string }
 export type ParticipantDetailsRow = {
   /* Participant details id: null while the participant has not started the form */
   id: number | null
-  /* Used by "Show Details" */
-  applicationId: number
+  /* Used by "Show Details", which opens the user page */
+  userId: number
   firstName: string,
   lastName: string,
   email: string,
   status: Status,
   reviewerId: string | null,
-}
-
-const ActionButton = ({
-  applicationId,
-}:{
-  applicationId: number,
-}) => {
-  const router = useRouter()
-
-  return (
-    <Button onClick={() => router.push(`/admin/applications/${applicationId}`)}>
-      Show Details
-    </Button>
-  )
 }
 
 export const getColumns = (admins: AdminOption[]): ColumnDef<ParticipantDetailsRow>[] => [
@@ -142,10 +128,8 @@ export const getColumns = (admins: AdminOption[]): ColumnDef<ParticipantDetailsR
   {
     id: "actionButton",
     cell: ({ row }) => {
-      const applicationId = row.original?.applicationId;
-
       return <div className='flex justify-end'>
-        <ActionButton applicationId={applicationId} />
+        <UserDetailsButton userId={row.original?.userId} />
       </div>
     }
   },

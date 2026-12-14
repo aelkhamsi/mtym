@@ -64,17 +64,31 @@ export class ApplicationService {
     return query.orderBy('application.id', 'ASC').getMany();
   }
 
-  async findOneById(id: number, filter?: string) {
-    const query = this.applicationRepository
+  findOneById(id: number, filter?: string) {
+    const query = this.detailedQuery().where('application.id = :id', { id });
+    this.addValidFilter(query, filter);
+    return this.getOneDetailed(query);
+  }
+
+  findOneByUserId(userId: number) {
+    return this.getOneDetailed(
+      this.detailedQuery().where('application.userId = :userId', { userId }),
+    );
+  }
+
+  /* An application with everything the admin user page shows: status,
+   * review, and the user's team and participant details. */
+  private detailedQuery() {
+    return this.applicationRepository
       .createQueryBuilder('application')
-      .where('application.id = :id', { id })
       .leftJoinAndSelect('application.status', 'status')
       .leftJoinAndSelect('application.user', 'user')
       .leftJoinAndSelect('user.team', 'team')
       .leftJoinAndSelect('user.participantDetails', 'participantDetails')
-      .leftJoinAndSelect('application.review', 'review')
+      .leftJoinAndSelect('application.review', 'review');
+  }
 
-    this.addValidFilter(query, filter);
+  private async getOneDetailed(query: SelectQueryBuilder<Application>) {
     const application = await query.getOne();
 
     /* roommatePreference holds the chosen roommate's user id: attach their
@@ -87,14 +101,6 @@ export class ApplicationService {
     }
 
     return application;
-  }
-
-  findOneByUserId(userId: number) {
-    return this.applicationRepository
-      .createQueryBuilder('application')
-      .where('application.userId = :userId', { userId })
-      .leftJoinAndSelect('application.status', 'status')
-      .getOne();
   }
 
   update(id: number, updateApplicationDto: UpdateApplicationDto) {

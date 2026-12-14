@@ -3,12 +3,12 @@
 import { useRouter } from "next/navigation"
 import { ExpandingArrow} from "@mdm/ui"
 import { Badge } from "@mdm/ui"
-import { getStatusClassname } from "../../components/table/application-status"
+import { getStatusClassname } from "../../../applications/components/table/application-status"
 import { formatDate, timeAgo } from "@mdm/utils"
-import ApplicationStatus from "../../components/table/application-status"
+import ApplicationStatus from "../../../applications/components/table/application-status"
 import EmailDialog from "./EmailDialog"
-import { AdminOption } from "../../components/table/columns"
-import { ApplicationReviewer } from "../../components/table/application-reviewer"
+import { AdminOption } from "../../../applications/components/table/columns"
+import { ApplicationReviewer } from "../../../applications/components/table/application-reviewer"
 import { ArrowLeft } from 'lucide-react';
 
 const Header = ({
@@ -38,8 +38,11 @@ const Header = ({
       <div className="mb-6 flex items-start justify-between">
         <div>
           <h1 className="text-3xl font-bold">
-            Application #{application?.id} - {application?.firstName} {application?.lastName}
+            User #{application?.user?.id} - {application?.firstName} {application?.lastName}
           </h1>
+          <div className="mt-1 text-sm text-muted-foreground">
+            Application #{application?.id}
+          </div>
         </div>
 
         <div className="flex flex-col items-end gap-2">

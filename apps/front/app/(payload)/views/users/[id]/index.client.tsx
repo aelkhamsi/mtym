@@ -5,30 +5,32 @@ import { useAtomValue } from "jotai"
 import { applicationsAtom } from "@/app/store/admin/applicationsAtom"
 import ReviewerPanel from "./layout/ReviewerPanel"
 import Header from "./layout/Header"
-import { AdminOption } from "../components/table/columns"
+import { AdminOption } from "../../applications/components/table/columns"
 import { ProfileSkeleton } from "@mdm/ui"
 import ApplicationPanel from "./layout/ApplicationPanel"
 import TeamPanel from "./layout/TeamPanel"
 import ParticipantDetailsPanel from "./layout/ParticipantDetailsPanel"
 
-export default function ApplicationDetailsClient({
-  id,
+export default function UserDetailsClient({
+  applicationId,
   admins,
   loadError,
 }:{
-  id: string|undefined,
+  applicationId: number|undefined,
   admins: AdminOption[],
   loadError?: string,
 }) {
   const applications = useAtomValue(applicationsAtom)
   const [application, setApplication] = useState<any>(undefined);
-  
-  useEffect(() => {
-    if (!id || !applications || !Array.isArray(applications)) return;
 
-    const searchResult = applications.find((application: any) => application?.id === +id)
+  /* Read the application back from the atom, so that edits made by the
+   * reviewer panel and header (status, reviewer, emails) show up here. */
+  useEffect(() => {
+    if (!applicationId || !applications || !Array.isArray(applications)) return;
+
+    const searchResult = applications.find((application: any) => application?.id === applicationId)
     setApplication(searchResult)
-  }, [id, applications])
+  }, [applicationId, applications])
 
   if (loadError) {
     return (

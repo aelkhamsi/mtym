@@ -79,10 +79,6 @@ export default buildConfig({
         Icon: '@/app/components/Logo#Icon',
       },
       views: {
-        applicationDetail: {
-          Component: '@/app/(payload)/views/applications/[id]/index.tsx',
-          path: '/applications/:id',
-        },
         applications: {
           Component: '@/app/(payload)/views/applications/index.tsx',
           path: '/applications'
@@ -90,6 +86,10 @@ export default buildConfig({
         teams: {
           Component: '@/app/(payload)/views/teams/index.tsx',
           path: '/teams'
+        },
+        userDetail: {
+          Component: '@/app/(payload)/views/users/[id]/index.tsx',
+          path: '/users/:id',
         },
         users: {
           Component: '@/app/(payload)/views/users/index.tsx',
