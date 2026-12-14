@@ -1,5 +1,12 @@
 import Image from 'next/image'
 import { ColoredRichText } from '@/app/components/rich-text/colored-rich-text'
+const LOGO_BASE_WIDTH = 150
+const LOGO_RATIO_EXPONENT = 0.75
+
+const logoDisplayWidth = (width: number, height: number) => {
+  const ratio = width > 0 && height > 0 ? width / height : 1.5
+  return Math.round(LOGO_BASE_WIDTH * ratio ** LOGO_RATIO_EXPONENT)
+}
 
 const PartnerCard = ({
   imageSrc,
@@ -26,21 +33,19 @@ const PartnerCard = ({
       }`}
     >
       <div
-        className={`flex h-44 shrink-0 items-center justify-center border-b border-gray-100 p-8 ${
-          horizontal ? 'md:h-auto md:min-h-[12rem] md:w-80 md:border-b-0 md:border-r' : ''
+        className={`flex h-52 shrink-0 items-center justify-center border-b border-gray-100 p-6 ${
+          horizontal ? 'md:h-auto md:min-h-[13rem] md:w-80 md:border-b-0 md:border-r' : ''
         }`}
       >
         {imageSrc ? (
-          // Logos are served straight from storage (MinIO/S3 or the nginx-served
-          // UPLOAD_DIR), so skip Next's optimizer like the organizers page does.
           <Image
             src={imageSrc}
             alt={imageAlt}
             width={imageWidth}
             height={imageHeight}
             unoptimized
-            className="max-h-28 w-auto max-w-full object-contain"
-            style={{ height: 'auto' }}
+            className="max-h-40 max-w-full object-contain"
+            style={{ width: logoDisplayWidth(imageWidth, imageHeight), height: 'auto' }}
           />
         ) : (
           <span className="font-neco text-xl font-bold text-[#244B3A]/60">{imageAlt}</span>
