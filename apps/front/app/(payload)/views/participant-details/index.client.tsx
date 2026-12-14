@@ -22,15 +22,17 @@ export default function ParticipantDetailsClient({
     if (participantDetails) {
       const list = Array.isArray(participantDetails) ? participantDetails : []
       setTableData(
-        list.map((entry: any) => ({
-          id: entry?.id ?? null,
-          userId: entry?.user?.id,
-          firstName: entry?.user?.firstName,
-          lastName: entry?.user?.lastName,
-          email: entry?.user?.email,
-          status: entry?.status,
-          reviewerId: entry?.review?.reviewerId ?? null,
-        }))
+        list
+          .map((entry: any) => ({
+            id: entry?.id ?? null,
+            userId: entry?.user?.id,
+            firstName: entry?.user?.firstName,
+            lastName: entry?.user?.lastName,
+            email: entry?.user?.email,
+            status: entry?.status,
+            reviewerId: entry?.review?.reviewerId ?? null,
+          }))
+          .sort((a, b) => (a.userId ?? 0) - (b.userId ?? 0))
       )
     }
   }, [participantDetails])
