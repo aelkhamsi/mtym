@@ -9,7 +9,7 @@ import {
 } from "@mdm/ui"
 import { useState } from "react"
 import { Field, getApplicationSections } from "../application-mapper"
-import { getStatusClassname, Status } from "../../../applications/components/table/application-status"
+import ApplicationStatus from "../../../applications/components/table/application-status"
 import PanelHeader from "./PanelHeader"
 
 const ApplicationPanel = ({
@@ -25,8 +25,7 @@ const ApplicationPanel = ({
   return (
     <Card>
       <PanelHeader
-        status={status}
-        statusClassName={status ? getStatusClassname(status as Status, 'sm') : undefined}
+        statusControl={<ApplicationStatus applicationId={application?.id} status={status} />}
         dates={[
           { label: 'Submitted', value: application?.createdAt },
           { label: 'Last updated', value: application?.updatedAt },

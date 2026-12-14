@@ -23,14 +23,14 @@ export type ParticipantDetailsRow = {
 
 export const getColumns = (admins: AdminOption[]): ColumnDef<ParticipantDetailsRow>[] => [
   {
-    accessorKey: "id",
+    accessorKey: "userId",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Id
+          User Id
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       )

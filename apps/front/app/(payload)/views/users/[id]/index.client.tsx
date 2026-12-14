@@ -65,21 +65,24 @@ function CandidateTabs({ application, team }:{ application: any, team: any }) {
 
   return (
     <div className="space-y-4">
-      <div className="flex gap-2 border-b">
+      <div className="flex gap-2 border-b" style={{ borderColor: "var(--theme-elevation-250)" }}>
         {[
           { id: "application", label: "Application" },
-          { id: "team", label: "Team" },
           { id: "participant-details", label: "Participant Details" },
+          { id: "team", label: "Team" },
         ].map((t) => (
           <button
             key={t.id}
             onClick={() => setTab(t.id)}
-            className={`px-5 py-3 text-lg font-semibold rounded-t-lg transition-colors ${
+            className={`-mb-px px-5 py-3 text-lg font-semibold rounded-t-lg border transition-colors ${
               tab === t.id
                 ? "text-white"
                 : "text-muted-foreground hover:text-foreground"
             }`}
-            style={tab === t.id ? { backgroundColor: "#F6A806", color: "black" } : undefined}
+            style={tab === t.id
+              ? { backgroundColor: "#F6A806", borderColor: "#F6A806", color: "black" }
+              : { backgroundColor: "var(--theme-elevation-50)", borderColor: "var(--theme-elevation-250)" }
+            }
           >
             {t.label}
           </button>
@@ -87,10 +90,10 @@ function CandidateTabs({ application, team }:{ application: any, team: any }) {
       </div>
 
       {tab === "application" && <ApplicationPanel application={application} />}
-      {tab === "team" && <TeamPanel team={team} />}
       {tab === "participant-details" &&
         <ParticipantDetailsPanel participantDetails={application?.user?.participantDetails} />
       }
+      {tab === "team" && <TeamPanel team={team} />}
     </div>
   );
 }

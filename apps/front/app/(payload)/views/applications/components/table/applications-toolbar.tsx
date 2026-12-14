@@ -27,7 +27,7 @@ export function ApplicationsToolbar<TData>({
   const isFiltered = table.getState().columnFilters.length > 0
   const [savedPageIndex, setSavedPageIndex] = useState<number | null>(null);
   const handleIdFilterChange = (value: string) => {
-    const currentFilter = table.getColumn("id")?.getFilterValue() as string | undefined;
+    const currentFilter = table.getColumn("userId")?.getFilterValue() as string | undefined;
 
     if (value !== "" && !currentFilter) {
       setSavedPageIndex(table.getState().pagination.pageIndex);
@@ -39,15 +39,15 @@ export function ApplicationsToolbar<TData>({
       }
     }
 
-    table.getColumn("id")?.setFilterValue(value);
+    table.getColumn("userId")?.setFilterValue(value);
   };
 
   return (
     <div className="flex items-center justify-between">
       <div className="flex flex-1 items-center space-x-2">
         <Input
-          placeholder="Filter by id"
-          value={(table.getColumn("id")?.getFilterValue() as string) ?? ""}
+          placeholder="Filter by user id"
+          value={(table.getColumn("userId")?.getFilterValue() as string) ?? ""}
           onChange={(event) => handleIdFilterChange(event.target.value)}
           className="w-[150px]"
         />

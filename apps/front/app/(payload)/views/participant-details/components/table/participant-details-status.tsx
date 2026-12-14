@@ -53,13 +53,18 @@ const StatusCard = ({
 }
 
 /* NOT_STARTED means there is no participant details record yet: nothing to
- * update, so the status is only displayed */
+ * update, so the status is only displayed.
+ * By default a saved status is written to participantDetailsAtom (the
+ * participant details table); pages holding the record elsewhere pass
+ * onStatusChange to update their own copy instead. */
 const ParticipantDetailsStatus = ({
   participantDetailsId,
   status,
+  onStatusChange,
 }:{
   participantDetailsId: number | null,
   status: Status,
+  onStatusChange?: (status: Exclude<Status, 'NOT_STARTED'>) => void,
 }) => {
   const [participantDetails, setParticipantDetails] = useAtom(participantDetailsAtom);
   const handleStatusChange = async (value: Exclude<Status, 'NOT_STARTED'>) => {
@@ -67,14 +72,18 @@ const ParticipantDetailsStatus = ({
     const response = await putParticipantDetailsStatus(participantDetailsId, value) as any;
 
     if (response?.statusCode === 200) {
-      setParticipantDetails(
-        participantDetails.map((entry: any) => {
-          if (entry?.id === participantDetailsId) {
-            return {...entry, status: value}
-          }
-          return entry;
-        }),
-      )
+      if (onStatusChange) {
+        onStatusChange(value)
+      } else {
+        setParticipantDetails(
+          participantDetails.map((entry: any) => {
+            if (entry?.id === participantDetailsId) {
+              return {...entry, status: value}
+            }
+            return entry;
+          }),
+        )
+      }
 
       toast({
         title: 'Status update',

@@ -13,6 +13,7 @@ import ParentalAuthCheck, { ParentalAuthCheckValue } from './parental-auth-decis
 export type AdminOption = { id: string; label: string }
 
 export type ApplicationRow = {
+  /* Application id: not shown, used by the status and reviewer cells */
   id: string
   userId: number,
   firstName: string,
@@ -28,14 +29,14 @@ export type ApplicationRow = {
 
 export const getColumns = (admins: AdminOption[]): ColumnDef<ApplicationRow>[] => [
   {
-    accessorKey: "id",
+    accessorKey: "userId",
     header: ({ column }) => {
       return (
         <Button
           variant="ghost"
           onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
         >
-          Id
+          User Id
           <ArrowUpDown className="ml-2 h-4 w-4" />
         </Button>
       )
@@ -144,7 +145,7 @@ export const getColumns = (admins: AdminOption[]): ColumnDef<ApplicationRow>[] =
       )
     },
     cell: ({ row }) => {
-      const applicatonId = parseFloat(row.getValue("id"));
+      const applicatonId = Number(row.original.id);
       const status = row.getValue("status") as string;
       const sortedEmails = [...(row.original.emails ?? [])].sort(
         (a, b) => new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime(),

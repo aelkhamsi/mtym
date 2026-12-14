@@ -3,9 +3,7 @@
 import { useRouter } from "next/navigation"
 import { ExpandingArrow} from "@mdm/ui"
 import { Badge } from "@mdm/ui"
-import { getStatusClassname } from "../../../applications/components/table/application-status"
 import { formatDate, timeAgo } from "@mdm/utils"
-import ApplicationStatus from "../../../applications/components/table/application-status"
 import EmailDialog from "./EmailDialog"
 import { AdminOption } from "../../../applications/components/table/columns"
 import { ApplicationReviewer } from "../../../applications/components/table/application-reviewer"
@@ -21,7 +19,6 @@ const Header = ({
   const router = useRouter()
   const applicationId = application?.id
   const reviewerId = application?.review?.reviewerId
-  const status = application?.status?.status
   const sortedEmails = [...(application?.review?.emails ?? [])].sort(
     (a, b) => new Date(a.sentAt).getTime() - new Date(b.sentAt).getTime(),
   )
@@ -49,7 +46,6 @@ const Header = ({
           <div className="flex items-center gap-4">
             <EmailDialog application={application} />
             <ApplicationReviewer applicationId={applicationId} reviewerId={reviewerId} admins={admins} />
-            <ApplicationStatus applicationId={application?.id} status={status} />
           </div>
 
           {sortedEmails.length &&

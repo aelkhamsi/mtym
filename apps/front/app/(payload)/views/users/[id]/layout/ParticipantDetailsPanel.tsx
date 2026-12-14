@@ -8,19 +8,12 @@ import {
   TabsTrigger,
 } from "@mdm/ui"
 import { useState } from "react"
+import { useSetAtom } from "jotai"
+import { applicationsAtom } from "@/app/store/admin/applicationsAtom"
+import ParticipantDetailsStatus from "../../../participant-details/components/table/participant-details-status"
 import { getParticipantDetailsSections } from "../participant-details-mapper"
 import { ApplicationTab } from "./ApplicationPanel"
 import PanelHeader from "./PanelHeader"
-
-const getStatusClassname = (status?: string) => {
-  switch (status) {
-    case 'COMPLETE':
-      return 'bg-[#006644] text-white'
-    case 'DRAFTED':
-    default:
-      return 'bg-gray-300 text-black'
-  }
-}
 
 const ParticipantDetailsPanel = ({
   participantDetails,
@@ -28,6 +21,7 @@ const ParticipantDetailsPanel = ({
   participantDetails: any
 }) => {
   const [tab, setTab] = useState("medical")
+  const setApplications = useSetAtom(applicationsAtom)
 
   if (!participantDetails) {
     return (
@@ -39,11 +33,32 @@ const ParticipantDetailsPanel = ({
 
   const sections = getParticipantDetailsSections(participantDetails)
 
+  /* This page reads the participant details from the application in
+   * applicationsAtom: write the new status there so the page updates. */
+  const onStatusChange = (status: string) => setApplications((applications: any) =>
+    (applications ?? []).map((application: any) =>
+      application?.user?.participantDetails?.id === participantDetails.id
+        ? {
+            ...application,
+            user: {
+              ...application.user,
+              participantDetails: { ...application.user.participantDetails, status },
+            },
+          }
+        : application
+    )
+  )
+
   return (
     <Card>
       <PanelHeader
-        status={participantDetails.status ?? 'DRAFTED'}
-        statusClassName={getStatusClassname(participantDetails.status)}
+        statusControl={
+          <ParticipantDetailsStatus
+            participantDetailsId={participantDetails.id}
+            status={participantDetails.status ?? 'DRAFTED'}
+            onStatusChange={onStatusChange}
+          />
+        }
         dates={[
           { label: 'Started', value: participantDetails.createdAt },
           { label: 'Last saved', value: participantDetails.updatedAt },
