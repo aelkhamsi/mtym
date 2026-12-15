@@ -23,7 +23,10 @@ export const getFinalistsParticipantDetails = (cookie?: string) => {
   return ApiMethods.get(url, {cookie});
 }
 
-export const putParticipantDetailsStatus = (id: number, status: 'DRAFTED' | 'COMPLETE') => {
+export const putParticipantDetailsStatus = (
+  id: number,
+  status: 'DRAFTED' | 'COMPLETE' | 'INFO_NEEDED' | 'UPDATED' | 'VALIDATED',
+) => {
   const url = `/participant-details/${id}/status`;
   const body = {status};
   return ApiMethods.put(url, {body});

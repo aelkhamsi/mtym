@@ -14,6 +14,9 @@ export type Status =
   | 'NOT_STARTED'
   | 'DRAFTED'
   | 'COMPLETE'
+  | 'INFO_NEEDED'
+  | 'UPDATED'
+  | 'VALIDATED'
 
 export const getStatusClassname = (status: Status, size: 'sm' | 'md') => {
   const baseClassname = `rounded-xl text-center ${size === 'md' ? 'px-4 py-1 w-[8rem]' : 'px-2'}`
@@ -29,6 +32,15 @@ export const getStatusClassname = (status: Status, size: 'sm' | 'md') => {
     case 'COMPLETE':
       colorClassname = 'bg-[#41D997] text-black';
       break;
+    case 'INFO_NEEDED':
+      colorClassname = 'bg-[#EFFF99] text-black';
+      break;
+    case 'UPDATED':
+      colorClassname = 'bg-[#DBABFF] text-black';
+      break;
+    case 'VALIDATED':
+      colorClassname = 'bg-[#006644] text-white';
+      break;
   }
 
   return `${baseClassname} ${colorClassname}`;
@@ -38,6 +50,9 @@ export const statusOptions = [
   { value: "NOT_STARTED", label: "NOT STARTED"},
   { value: "DRAFTED", label: "DRAFTED"},
   { value: "COMPLETE", label: "COMPLETE"},
+  { value: "INFO_NEEDED", label: "INFO NEEDED"},
+  { value: "UPDATED", label: "UPDATED"},
+  { value: "VALIDATED", label: "VALIDATED"},
 ]
 
 const StatusCard = ({
@@ -117,6 +132,9 @@ const ParticipantDetailsStatus = ({
         >
           <SelectItem value="DRAFTED"><StatusCard value='DRAFTED' /></SelectItem>
           <SelectItem value="COMPLETE"><StatusCard value='COMPLETE' /></SelectItem>
+          <SelectItem value="INFO_NEEDED"><StatusCard value='INFO_NEEDED' /></SelectItem>
+          <SelectItem value="UPDATED"><StatusCard value='UPDATED' /></SelectItem>
+          <SelectItem value="VALIDATED"><StatusCard value='VALIDATED' /></SelectItem>
         </SelectContent>
       </Select>
     </div>

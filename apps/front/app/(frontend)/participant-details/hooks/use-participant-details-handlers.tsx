@@ -52,7 +52,9 @@ export const useParticipantDetailsHandlers = (
         description: 'You can access your current informations in your profile page',
       });
 
-      await putParticipantDetails(participantDetailsResponse?.id, {status: 'COMPLETE'})
+      await putParticipantDetails(participantDetailsResponse?.id, {
+        status: user?.participantDetails?.status === 'INFO_NEEDED' ? 'UPDATED' : 'COMPLETE'
+      })
 
       router.push('/profile/national-tournament')
       setTimeout(() => {
@@ -85,6 +87,10 @@ export const useParticipantDetailsHandlers = (
 
       // Upload files
       await uploadNewFiles(participantDetails, participantDetailsResponse?.id)
+
+      if (user?.participantDetails?.status === 'INFO_NEEDED') {
+        await putParticipantDetails(participantDetailsResponse?.id, {status: 'UPDATED'})
+      }
 
       toast({
         title: 'Participant Details saved successfully',

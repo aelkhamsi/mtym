@@ -6,6 +6,9 @@ export enum ParticipantDetailsStatus {
   NOT_STARTED = 'NOT_STARTED',
   DRAFTED = 'DRAFTED',
   COMPLETE = 'COMPLETE',
+  INFO_NEEDED = 'INFO_NEEDED',
+  UPDATED = 'UPDATED',
+  VALIDATED = 'VALIDATED',
 }
 
 @Entity({ name: 'participant-details' })
