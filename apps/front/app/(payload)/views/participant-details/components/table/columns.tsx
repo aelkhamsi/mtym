@@ -129,7 +129,7 @@ export const getColumns = (admins: AdminOption[]): ColumnDef<ParticipantDetailsR
     id: "actionButton",
     cell: ({ row }) => {
       return <div className='flex justify-end'>
-        <UserDetailsButton userId={row.original?.userId} />
+        <UserDetailsButton userId={row.original?.userId} tab="participant-details" />
       </div>
     }
   },

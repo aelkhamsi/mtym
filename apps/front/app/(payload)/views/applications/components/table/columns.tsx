@@ -215,7 +215,7 @@ export const getColumns = (admins: AdminOption[]): ColumnDef<ApplicationRow>[] =
     id: "actionButton",
     cell: ({ row }) => {
       return <div className='flex justify-end'>
-        <UserDetailsButton userId={row.original?.userId} />
+        <UserDetailsButton userId={row.original?.userId} tab="application" />
       </div>
     }
   },

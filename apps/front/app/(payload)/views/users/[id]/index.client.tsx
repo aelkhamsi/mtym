@@ -16,16 +16,18 @@ export default function UserDetailsClient({
   applicationId,
   admins,
   loadError,
+  initialTab,
+  initialReviewTab,
 }:{
   applicationId: number|undefined,
   admins: AdminOption[],
   loadError?: string,
+  initialTab?: string,
+  initialReviewTab?: string,
 }) {
   const applications = useAtomValue(applicationsAtom)
   const [application, setApplication] = useState<any>(undefined);
 
-  /* Read the application back from the atom, so that edits made by the
-   * reviewer panel and header (status, reviewer, emails) show up here. */
   useEffect(() => {
     if (!applicationId || !applications || !Array.isArray(applications)) return;
 
@@ -51,18 +53,26 @@ export default function UserDetailsClient({
       <Header application={application} />
 
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <CandidateTabs application={application} team={application?.user?.team} />
+        <CandidateTabs application={application} team={application?.user?.team} initialTab={initialTab} />
 
         <div className="sticky h-fit">
-          <ReviewerPanel application={application} admins={admins} />
+          <ReviewerPanel application={application} admins={admins} initialTab={initialReviewTab} />
         </div>
       </div>
     </div>
   )
 }
 
-function CandidateTabs({ application, team }:{ application: any, team: any }) {
-  const [tab, setTab] = useState("application");
+function CandidateTabs({
+  application,
+  team,
+  initialTab,
+}:{
+  application: any,
+  team: any,
+  initialTab?: string,
+}) {
+  const [tab, setTab] = useState(initialTab ?? "application");
 
   return (
     <div className="space-y-4">

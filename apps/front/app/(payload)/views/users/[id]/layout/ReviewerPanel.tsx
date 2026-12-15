@@ -88,11 +88,13 @@ const lastDayExitOptions = [
 const ReviewerPanel = ({
   application,
   admins,
+  initialTab,
 }:{
   application: any,
   admins: AdminOption[],
+  initialTab?: string,
 }) => {
-  const [tab, setTab] = useState("application")
+  const [tab, setTab] = useState(initialTab ?? "application")
   const setApplications = useSetAtom(applicationsAtom)
   const participantDetails = application?.user?.participantDetails
 

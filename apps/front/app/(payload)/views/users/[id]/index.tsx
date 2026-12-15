@@ -7,8 +7,14 @@ import { getApplicationByUserId } from '@/app/api/ApplicationApi'
 import { getAdminCookie } from '@/app/(payload)/utils/admin-cookie'
 import RootProvider from '@/app/(payload)/root-provider'
 
-/* Admin page for one participant: their application and its review, their
- * team and their participant details. The URL holds the user id. */
+const candidateTabs = ['application', 'participant-details', 'team']
+const reviewTabs = ['application', 'participant-details']
+
+const pickTab = (value: string | string[] | undefined, tabs: string[]) => {
+  const tab = Array.isArray(value) ? value[0] : value
+  return tab && tabs.includes(tab) ? tab : undefined
+}
+
 export const UserDetailsView: React.FC<AdminViewServerProps> = async ({
   initPageResult, params, searchParams
 }) => {
@@ -46,7 +52,13 @@ export const UserDetailsView: React.FC<AdminViewServerProps> = async ({
   >
     <Gutter className="mdm-view">
       <RootProvider applications={loadError ? [] : [application]}>
-        <UserDetailsClient applicationId={application?.id} admins={admins} loadError={loadError} />
+        <UserDetailsClient
+          applicationId={application?.id}
+          admins={admins}
+          loadError={loadError}
+          initialTab={pickTab(searchParams?.tab, candidateTabs)}
+          initialReviewTab={pickTab(searchParams?.reviewTab, reviewTabs)}
+        />
       </RootProvider>
     </Gutter>
   </DefaultTemplate>
