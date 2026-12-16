@@ -101,6 +101,7 @@ export const applicationsRowFactory = (
 export const participantDetailsRowFactory = (
   participantDetails: any[],
   configService,
+  adminNames: Map<string, string>,
   roommateNames: Map<string, string>,
 ) => {
   const endpoint = configService.get('s3.endpoint');
@@ -143,6 +144,22 @@ export const participantDetailsRowFactory = (
     fileParentalAuthorization: fileLink(details?.fileParentalAuthorizationUrl),
 
     status: details?.status,
+
+    reviewer: details?.review?.reviewerId
+      ? adminNames.get(String(details.review.reviewerId)) ?? 'Unknown admin'
+      : null,
+    photoCheck: details?.review?.photoCheck,
+    identityDocumentCheck: details?.review?.identityDocumentCheck,
+    codeOfConductCheck: details?.review?.codeOfConductCheck,
+    parentalAuthorizationLegalizationCheck: details?.review?.parentalAuthorizationLegalizationCheck,
+    reviewDepartureShuttle: details?.review?.departureShuttle,
+    lastDayExit: details?.review?.lastDayExit,
+    proxyFullName: details?.review?.proxyFullName,
+    proxyIdentityNumber: details?.review?.proxyIdentityNumber,
+    proxyPhoneNumber: details?.review?.proxyPhoneNumber,
+    emergencyContactFullName: details?.review?.emergencyContactFullName,
+    emergencyContactPhoneNumber: details?.review?.emergencyContactPhoneNumber,
+    medicalNotes: details?.review?.medicalNotes,
   }));
 };
 
@@ -165,7 +182,7 @@ export const participantDetailsSheetRows = (
     }),
   );
   const noApplicationCells = Array(applicationsColumns.length - 1).fill(null);
-  const detailsRows = participantDetailsRowFactory(participantDetails, configService, roommateNames);
+  const detailsRows = participantDetailsRowFactory(participantDetails, configService, adminNames, roommateNames);
 
   return participantDetails.map((details, index) => [
     details?.user?.id,

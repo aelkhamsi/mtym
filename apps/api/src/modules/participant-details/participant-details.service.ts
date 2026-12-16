@@ -31,6 +31,14 @@ export class ParticipantDetailsService {
       .getMany();
   }
 
+  findAllForExport() {
+    return this.participantDetailsRepository
+      .createQueryBuilder('participant-details')
+      .leftJoinAndSelect('participant-details.user', 'user')
+      .leftJoinAndSelect('participant-details.review', 'review')
+      .getMany();
+  }
+
   findOneById(id: number) {
     return this.participantDetailsRepository
       .createQueryBuilder('participant-details')

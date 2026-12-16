@@ -110,7 +110,7 @@ export class ExcelService {
     sheet.columns = participantDetailsSheetColumns;
 
     // rows
-    const result = await this.participantDetailsService.findAll();
+    const result = await this.participantDetailsService.findAllForExport();
     const applications = await this.applicationService.findAllForExport();
     const adminNames = await this.getPayloadAdminNames(payloadToken);
     const roommateIds = result

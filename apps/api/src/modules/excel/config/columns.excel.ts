@@ -108,6 +108,21 @@ export const participantDetailsColumns = [
 
   // Status (26)
   { header: 'Status', key: 'status', width: 15 },
+
+  // Review (27-39)
+  { header: 'Reviewer', key: 'review-reviewer', width: 25 },
+  { header: 'Photo Check', key: 'review-photo-check', width: 12 },
+  { header: 'Identity Document Check', key: 'review-identity-document-check', width: 12 },
+  { header: 'Code of Conduct Check', key: 'review-code-of-conduct-check', width: 12 },
+  { header: 'Parental Authorization Legalization Check', key: 'review-parental-authorization-legalization-check', width: 15 },
+  { header: 'Departure Shuttle (Parental Authorization)', key: 'review-departure-shuttle', width: 15 },
+  { header: 'Last Day Exit', key: 'review-last-day-exit', width: 15 },
+  { header: 'Proxy Full Name', key: 'review-proxy-full-name', width: 20 },
+  { header: 'Proxy Identity Number', key: 'review-proxy-identity-number', width: 15 },
+  { header: 'Proxy Phone Number', key: 'review-proxy-phone-number', width: 18 },
+  { header: 'Emergency Contact Full Name', key: 'review-emergency-contact-full-name', width: 20 },
+  { header: 'Emergency Contact Phone Number', key: 'review-emergency-contact-phone-number', width: 18 },
+  { header: 'Medical Notes', key: 'review-medical-notes', width: 30 },
 ];
 
 export const participantDetailsSheetColumns = [

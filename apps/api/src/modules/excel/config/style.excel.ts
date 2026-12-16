@@ -22,6 +22,7 @@ const participantDetailsFills: ColumnFill[] = [
   [19, 21, 'fcccac'], // activities
   [22, 25, 'DAEAF6'], // files
   [26, 26, 'ffe380'], // status
+  [27, participantDetailsColumns.length, 'EBDEF0'], // review
 ];
 
 const solidFill = (color: string) => ({
