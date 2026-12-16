@@ -25,7 +25,7 @@ export const getFinalistsParticipantDetails = (cookie?: string) => {
 
 export const putParticipantDetailsStatus = (
   id: number,
-  status: 'DRAFTED' | 'COMPLETE' | 'INFO_NEEDED' | 'UPDATED' | 'VALIDATED',
+  status: 'DRAFTED' | 'COMPLETE' | 'INFO_NEEDED' | 'UPDATED' | 'VALIDATED' | 'CONV_SENT',
 ) => {
   const url = `/participant-details/${id}/status`;
   const body = {status};

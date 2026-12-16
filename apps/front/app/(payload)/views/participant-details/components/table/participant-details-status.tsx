@@ -17,6 +17,7 @@ export type Status =
   | 'INFO_NEEDED'
   | 'UPDATED'
   | 'VALIDATED'
+  | 'CONV_SENT'
 
 export const getStatusClassname = (status: Status, size: 'sm' | 'md') => {
   const baseClassname = `rounded-xl text-center ${size === 'md' ? 'px-4 py-1 w-[8rem]' : 'px-2'}`
@@ -41,6 +42,9 @@ export const getStatusClassname = (status: Status, size: 'sm' | 'md') => {
     case 'VALIDATED':
       colorClassname = 'bg-[#006644] text-white';
       break;
+    case 'CONV_SENT':
+      colorClassname = 'bg-[#0052CC] text-white';
+      break;
   }
 
   return `${baseClassname} ${colorClassname}`;
@@ -53,6 +57,7 @@ export const statusOptions = [
   { value: "INFO_NEEDED", label: "INFO NEEDED"},
   { value: "UPDATED", label: "UPDATED"},
   { value: "VALIDATED", label: "VALIDATED"},
+  { value: "CONV_SENT", label: "CONV SENT"},
 ]
 
 const StatusCard = ({
@@ -135,6 +140,7 @@ const ParticipantDetailsStatus = ({
           <SelectItem value="INFO_NEEDED"><StatusCard value='INFO_NEEDED' /></SelectItem>
           <SelectItem value="UPDATED"><StatusCard value='UPDATED' /></SelectItem>
           <SelectItem value="VALIDATED"><StatusCard value='VALIDATED' /></SelectItem>
+          <SelectItem value="CONV_SENT"><StatusCard value='CONV_SENT' /></SelectItem>
         </SelectContent>
       </Select>
     </div>

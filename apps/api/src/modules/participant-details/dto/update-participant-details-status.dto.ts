@@ -9,6 +9,7 @@ export class UpdateParticipantDetailsStatusDto {
     ParticipantDetailsStatus.INFO_NEEDED,
     ParticipantDetailsStatus.UPDATED,
     ParticipantDetailsStatus.VALIDATED,
+    ParticipantDetailsStatus.CONV_SENT,
   ])
   status: ParticipantDetailsStatus;
 }
