@@ -41,13 +41,11 @@ export default function SelectionPage() {
             <ul className="ml-4 list-disc">
               <li>Fès (Université Privée de Fès)</li>
               <li>Oujda (Fondation Omar Ibn Abdelaziz)</li>
-              <li>Casablanca (lieu à confirmer)</li>
+              <li>Casablanca (Université international de Casablanca)</li>
               <li>Rabat (UM6P)</li>
               <li>Benguerir (UM6P)</li>
               <li>Martil (Lymed)</li>
-              <li>Errachidia (lieu à confirmer)</li>
               <li>Agadir (Lycée Annayir)</li>
-              <li>Laâyoune (UM6P)</li>
             </ul>
 
             <Image alt='tournament cities' src='/images/tournament/tournament_cities.png' width={300} height={300} />
@@ -62,7 +60,7 @@ export default function SelectionPage() {
             <p className='font-bold text-sm text-[#F6A806]'>Phase finale</p>
             <h1 className='font-bold text-3xl'>Tournoi national</h1>
             
-            <p>Le Tournoi National MTYM se déroule en décembre 2026 sur 4 à 5 jours (lieu à confirmer).</p>
+            <p>Le Tournoi National MTYM se déroulera entre le 24 et le 27 décembre 2026 à <span className="font-bold">l&apos;université Al Akhawayn</span> à Ifrane.</p>
             <p>À l&apos;issue des tournois régionaux, environ 35 équipes sont sélectionnées par le Comité Scientifique sur la base de la qualité de leur travail et de leurs performances.</p>
             <p>La phase finale rassemble les meilleures équipes du pays pour une série de débats scientifiques de haut niveau.</p>
             <p>Chaque équipe participe à deux rounds, en présentant, défendant et discutant ses solutions devant un·e jury et les autres participant·es.</p>
